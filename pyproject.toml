@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eeg-memory-selection"
+version = "0.1.0"
+description = "Isolated EEG memory-selection research code and Sleep-EDF Small baseline"
+requires-python = ">=3.10"
+dependencies = [
+  "torch==2.4.1",
+  "numpy==1.26.4",
+  "scipy==1.15.3",
+  "scikit-learn==1.7.2",
+]
+
+[project.optional-dependencies]
+upstream-gpu = [
+  "causal-conv1d==1.4.0",
+  "mamba-ssm==2.2.2",
+]
+test = ["pytest>=8"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

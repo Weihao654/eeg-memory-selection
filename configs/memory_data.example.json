@@ -1,0 +1,5 @@
+{
+  "index_file": "metadata/recording-bridge-index.json",
+  "fold_references_file": "metadata/fold-window-references.json",
+  "cache_root": "processed/sleepedf-full-v1.0/ND-028"
+}
