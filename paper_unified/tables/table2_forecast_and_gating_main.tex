@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\caption{Pillar 2 \& 3 Sealed 5-Fold CV and Zero-Shot ST Results: $+2$\,min Forecast Cross-Entropy ($\downarrow$) and Scenario A Matched-Recall ($R=70\%$) Safe-N3 Macro-ACR (\%) and Sustained-N3 Leave-N3 Rate (\%, $\downarrow$).}
+\label{tab:pillar23_main}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccccc}
+\toprule
+ & $h=4$ CE & \multicolumn{5}{c}{Safe-N3 @ $R=70\%$ Macro-ACR (\%, $\downarrow$)} & \multicolumn{3}{c}{Sust.-N3 @ $R=70\%$ Leave-N3 (\%, $\downarrow$)} & Boot $P_{\text{ACR}}$ \\
+\cmidrule(lr){3-7}\cmidrule(lr){8-10}
+Track & Pers / Mkv / \textbf{T3} & B1 SWA & B2 Conf & B3 SM & B4 LR & \textbf{T3\_Bal32} & B2 Conf & B4 LR & \textbf{T3\_Bal32} & vs B2 / B4 \\
+\midrule
+ISRUC-S1 Tiny & 1.196 / 0.892 / \textbf{0.826} & 26.34 & 7.27 & 7.25 & 6.81 & \textbf{6.52} & 15.81 & 14.91 & \textbf{15.14} & 0.9995 / 0.9685 \\
+ISRUC-S1 CBraMod & 1.299 / 0.940 / \textbf{0.864} & 26.34 & 7.24 & 7.17 & 6.86 & \textbf{6.10} & 16.21 & 14.19 & \textbf{12.74} & 1.0000 / 0.9980 \\
+Sleep-EDF-78 Tiny & 0.813 / 0.694 / \textbf{0.628} & 46.59 & 7.78 & 7.79 & 6.48 & \textbf{5.85} & 34.59 & 25.00 & \textbf{24.94} & 1.0000 / 0.9930 \\
+Sleep-EDF-78 CBraMod & 0.956 / 0.764 / \textbf{0.684} & 46.59 & 7.77 & 7.79 & 6.41 & \textbf{6.09} & 34.43 & 26.25 & \textbf{25.29} & 1.0000 / 0.9085 \\
+Sleep-EDF-ST Tiny (0-shot) & 1.035 / 0.869 / \textbf{0.805} & 23.32 & 4.74 & 4.74 & 4.54 & \textbf{4.16} & 23.01 & 19.06 & \textbf{19.08} & 0.9435 / 0.9140 \\
+Sleep-EDF-ST CBraMod (0-shot) & 1.280 / 0.992 / \textbf{0.797} & 23.32 & 4.71 & 4.72 & 4.57 & \textbf{4.16} & 21.39 & 20.23 & \textbf{19.88} & 0.9950 / 0.9555 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

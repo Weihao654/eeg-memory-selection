@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\caption{Pillar 1 Online Causal Calibration Across 4 Cohorts (1,176 Subjects): Macro-F1 (\%) / Cross-Entropy ($\downarrow$) and Extreme Low-N3 ($<5\%$) N3 False-Positive Counts.}
+\label{tab:pillar1_staging}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+Cohort ($N$) & Backbone & Probe 2B & Causal T3A & Causal LAME & Fixed CLC & \textbf{V1\_Guard50 (Ours)} & $P_{\text{MF1}+}$ (vs 2B) & Low-N3 FP (2B / CLC / \textbf{V1}) \\
+\midrule
+Sleep-EDF-78 (78) & TinySleepNet & 77.42 / 0.442 & 70.48 / 0.682 & 74.64 / 0.858 & 77.20 / 0.448 & \textbf{77.42} / \textbf{0.444} & 0.4895 & 1585 / 2382 / \textbf{1462} \\
+Sleep-EDF-78 (78) & CBraMod & 73.23 / 0.585 & 72.58 / 0.759 & 71.15 / 1.092 & 73.74 / 0.559 & \textbf{73.47} / \textbf{0.572} & 0.9775 & 1781 / 2183 / \textbf{1740} \\
+ISRUC-S1 (82) & TinySleepNet & 79.91 / 0.476 & 79.18 / 0.522 & 77.25 / 0.914 & 79.97 / 0.474 & \textbf{80.15} / \textbf{0.470} & 0.9935 & N/A \\
+ISRUC-S1 (82) & CBraMod & 74.25 / 0.636 & 75.54 / 0.755 & 72.35 / 1.175 & 74.37 / 0.626 & \textbf{74.95} / \textbf{0.612} & 1.0000 & N/A \\
+Sleep-EDF-ST (22, 0-shot) & TinySleepNet & 72.66 / 0.617 & -- & -- & 72.86 / 0.597 & \textbf{72.81} / 0.618 & 0.8075 & 82 / 187 / \textbf{74} \\
+Sleep-EDF-ST (22, 0-shot) & CBraMod & 64.43 / 0.819 & -- & -- & 65.29 / 0.797 & \textbf{64.49} / 0.809 & 0.6230 & 620 / 662 / \textbf{592} \\
+PhysioNet MGH (994, 0-shot) & TinySleepNet & 68.37 / 0.926 & -- & -- & 68.13 / 0.922 & \textbf{69.07} / \textbf{0.882} & \textbf{1.0000} & Cross-hosp. \\
+PhysioNet MGH (994, 0-shot) & CBraMod & 62.58 / 1.069 & -- & -- & 62.37 / 1.073 & \textbf{63.36} / \textbf{1.023} & \textbf{1.0000} & Cross-hosp. \\
+\bottomrule
+\end{tabular}}
+\end{table*}

@@ -1,0 +1,32 @@
+\begin{table}[t]
+\centering
+\caption{Edge Deployment Breakdown (1-Thread CPU, 30\,s Epoch) and Frozen vs.\ Unfrozen Fine-Tuning Pilot (Val 2-Fold).}
+\label{tab:edge_and_frozen}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcc}
+\toprule
+\multicolumn{3}{l}{\textit{Panel A: End-to-End Single-Thread CPU Latency (ms)}} \\
+\midrule
+Pipeline Stage & 2-ch 100\,Hz & 6-ch 200\,Hz \\
+\midrule
+Welch Spectral (SWA/HF) & 0.232 & 0.365 \\
+CausalTinySleepNet (Encode + 2B) & 2.199 & 2.804 \\
+V1\_Guard50 + T2 Clocks & 0.086 & 0.085 \\
+T3 Balanced-32 Memory Update & 0.054 & 0.055 \\
+CausalGRU Forecaster + Gate & 1.101 & 1.129 \\
+\midrule
+\textbf{Total E2E Mean / p95 (ms)} & \textbf{3.67 / 4.28} & \textbf{4.44 / 4.94} \\
+Real-Time Speedup (30\,s epoch) & \textbf{8,169$\times$} & \textbf{6,759$\times$} \\
+Persistent Runtime State & \multicolumn{2}{c}{\textbf{79,824\,B (77.95\,KB $<$ 100\,KB)}} \\
+\midrule
+\multicolumn{3}{l}{\textit{Panel B: Frozen Backbone + T3 vs.\ Joint Unfrozen Fine-Tuning (Pilot)}} \\
+\midrule
+Pilot Metric (Val 2-Fold) & ISRUC (Frz / Unf) & SC (Frz / Unf) \\
+\midrule
+Current Stage V1 MF1 (\%) & \textbf{80.64} / 80.63 & \textbf{77.32} / 77.06 \\
+pred-N3 Arousal AUROC & \textbf{0.677} / 0.655 & \textbf{0.629} / 0.623 \\
+pred-N3 Leave-N3 AUROC & \textbf{0.781} / 0.759 & \textbf{0.882} / 0.877 \\
+Sust.-N3 R70 Leave-N3 (\%) & \textbf{13.10} / 14.74 & \textbf{19.02} / 20.77 \\
+\bottomrule
+\end{tabular}}
+\end{table}

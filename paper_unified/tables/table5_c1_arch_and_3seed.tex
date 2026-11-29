@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering
+\caption{C1 Sequence-Head Architecture Ablation (Safe-ACR / Sust.-LeaveN3 at $R=70\%$, \%) with Pure 1-Thread CPU Latency ($B=1, L=20$) and 3-Seed Reproducibility of Locked \texttt{CausalGRU (T3\_Bal32\_Gated)}.}
+\label{tab:c1_arch_3seed}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\multicolumn{7}{l}{\textit{Panel A: Parameter-Matched Causal Sequence Heads (Fixed Frozen Backbone + T2 + Gated Balanced-32 T3)}} \\
+\midrule
+Architecture & Params & 1T CPU Mean / p95 (ms) & ISRUC Tiny & ISRUC CBraMod & SC Tiny & SC CBraMod \\
+\midrule
+\textbf{CausalGRU} & 77,592 & 0.981 / 1.326 & 6.52 / 15.14 & 6.10 / 12.74 & 5.85 / 24.94 & 6.09 / 25.29 \\
+CausalTCN & 108,504 & 1.110 / 1.502 & 6.34 / 14.48 & 6.28 / 13.00 & 6.20 / 25.43 & 6.09 / 25.68 \\
+CausalTransformer & 101,848 & 0.685 / 0.990 & 6.39 / 15.64 & 6.40 / 13.32 & 6.00 / 25.21 & 5.92 / 26.32 \\
+CausalSSM & 75,608 & 0.978 / 1.329 & 6.14 / 14.80 & 6.20 / 13.19 & 6.17 / 23.58 & 6.04 / 24.51 \\
+\midrule
+\multicolumn{7}{l}{\textit{Panel B: 3-Seed Mean $\pm$ SD (Seeds 20261118/19/20) for Locked \texttt{CausalGRU + T3\_Bal32\_Gated}}} \\
+\midrule
+Track & $h=1$ CE & $h=4$ CE & Leave-N3 AUROC & Safe-ACR (\%) & Sust.-LeaveN3 (\%) & -- \\
+\midrule
+ISRUC Tiny & 0.6294 $\pm$ 0.0042 & 0.8267 $\pm$ 0.0045 & 0.7516 $\pm$ 0.0038 & \textbf{6.42 $\pm$ 0.09} & 14.90 $\pm$ 0.21 & -- \\
+ISRUC CBraMod & 0.6736 $\pm$ 0.0061 & 0.8612 $\pm$ 0.0035 & 0.7968 $\pm$ 0.0019 & \textbf{6.12 $\pm$ 0.07} & 12.68 $\pm$ 0.13 & -- \\
+SC Tiny & 0.5012 $\pm$ 0.0069 & 0.6261 $\pm$ 0.0048 & 0.8244 $\pm$ 0.0079 & \textbf{5.87 $\pm$ 0.11} & 24.49 $\pm$ 0.72 & -- \\
+SC CBraMod & 0.5682 $\pm$ 0.0052 & 0.6812 $\pm$ 0.0028 & 0.8275 $\pm$ 0.0086 & \textbf{6.00 $\pm$ 0.22} & 25.41 $\pm$ 1.45 & -- \\
+\bottomrule
+\end{tabular}}
+\end{table*}

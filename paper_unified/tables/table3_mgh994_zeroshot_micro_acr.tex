@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\caption{Zero-Shot Cross-Hospital Evaluation on Full PhysioNet 2018 MGH ($N=994$ Patients, 887,621 Epochs, 0 Skipped): Macro-ACR (\%) and Real 3--15\,s AASM Cortical Micro-Arousal Collision Rate (Micro-ACR, \%, $\downarrow$).}
+\label{tab:mgh994_zeroshot}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
+\toprule
+ & & \multicolumn{4}{c}{Safe-N3: Macro-ACR / \textbf{Real 3--15\,s Micro-ACR} (\%, $\downarrow$)} & \multicolumn{2}{c}{Sust.-N3 (B2 / \textbf{T3})} & \multicolumn{2}{c}{Boot $P$ (Macro / Micro)} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Zero-Shot Transfer & Recall & B1 SWA & B2 Conf & B4 LR & \textbf{T3\_Bal32} & Leave-N3 & Micro-ACR & vs B2 & vs B4 \\
+\midrule
+ISRUC-Tiny $\rightarrow$ MGH-994 & 50\% & 19.72 / 13.87 & 4.63 / 6.20 & 4.38 / 6.45 & \textbf{4.29} / \textbf{6.00} & \textbf{25.25} / 25.67 & 6.00 / \textbf{5.78} & -- & -- \\
+ & \textbf{70\%} & 18.53 / 14.48 & 4.99 / 7.01 & 4.79 / 7.03 & \textbf{4.62} / \textbf{6.75} & \textbf{30.90} / 31.13 & 6.67 / \textbf{6.44} & \textbf{1.0000} / \textbf{0.9995} & \textbf{0.9995} / \textbf{1.0000} \\
+ & 80\% & 18.51 / 15.01 & 5.31 / 7.75 & 5.06 / 7.64 & \textbf{4.91} / \textbf{7.45} & 36.17 / \textbf{36.10} & 7.25 / \textbf{6.94} & -- & -- \\
+\midrule
+ISRUC-CBraMod $\rightarrow$ MGH-994 & 50\% & 19.72 / 13.87 & 4.62 / 6.28 & 4.49 / 6.36 & \textbf{4.18} / \textbf{5.89} & 24.71 / \textbf{23.32} & 6.01 / \textbf{5.74} & -- & -- \\
+ & \textbf{70\%} & 18.53 / 14.48 & 4.82 / 7.00 & 4.74 / 7.02 & \textbf{4.43} / \textbf{6.50} & 31.42 / \textbf{27.99} & 6.74 / \textbf{6.13} & \textbf{1.0000} / \textbf{1.0000} & \textbf{1.0000} / \textbf{1.0000} \\
+ & 80\% & 18.51 / 15.01 & 5.03 / 7.52 & 4.98 / 7.50 & \textbf{4.68} / \textbf{7.07} & 36.55 / \textbf{32.32} & 7.21 / \textbf{6.60} & -- & -- \\
+\bottomrule
+\end{tabular}}
+\end{table*}
