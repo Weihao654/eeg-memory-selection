@@ -1,0 +1,1596 @@
+{
+  "version": "M1-protocol-v1",
+  "status": "PROSPECTIVE_METADATA_SELECTION_ONLY",
+  "sources": {
+    "index": {
+      "repo": "neurduo_reproduction",
+      "path": "results/ND-029/recording-bridge-index.json",
+      "sha256": "b2a494ce531acb2f0ca7baee42d23759bae8e29805e2401fef28c6b0b89044c3"
+    },
+    "reference": {
+      "repo": "neurduo_reproduction",
+      "path": "results/ND-036/source-reference.json",
+      "sha256": "90d0f0f9d491c15102ef5b2d4e87e7cd1992bde136910210377c8615dec9b488"
+    },
+    "split": {
+      "repo": "neurduo_reproduction",
+      "path": "results/ND-053/preparation/probe-split.json",
+      "sha256": "885156cd416cf075e380ae93643e3079f60e5a3778b09cdc9189ef368aab5126"
+    },
+    "earlier_windows": {
+      "repo": "neurduo_reproduction",
+      "path": "results/ND-053/preparation/sample-windows.json",
+      "sha256": "eff6a3cc4fc0357e2e21de763cbee4b07dd53c019bd6910e821757083f83caf3"
+    }
+  },
+  "design": {
+    "rank": "lexicographic (sha256(ASCII('M1-protocol-v1|'+role+'|'+identity)), identity)",
+    "window_eligibility": "ND-036 train IDs, recording-bridge, 20 valid, pad=0, cross_gap=false, no gaps, 20 consecutive epoch indices and onsets exactly 30s apart in one run, span=600s",
+    "exclusion": "exclude half-open cache row intervals for each recording occupied by the six earlier windows and by any earlier selection; pilot references H3 IDs by design",
+    "processing_order": "H3 train then validation in ascending subject ID; H4 train in ascending subject ID and rounds 1 then 2 per subject; then ascending subjects in each of direct and planning holdouts",
+    "window_roles": [
+      "h3-train",
+      "h3-validation",
+      "h4-train-1",
+      "h4-train-2",
+      "h4-direct",
+      "h4-planning"
+    ],
+    "subject_roles": "h3-extra-subject (first 8); h4-pilot-train / h4-pilot-validation (first 4 each); h4-action-holdout (remaining validation subjects in rank order, first 12 direct, last 12 planning)",
+    "row_order": "eligible boundaries j=0..17 and channels c=0,1; rank h3-row on window_id|j|c; first 18 per subject plus one for each extra subject; rank union by h3-batch-order on same identity; rows stored as i*38+j*2+c for zero-based i in h3.train_windows; batches of eight in listed order"
+  },
+  "h3": {
+    "train_windows": [
+      {
+        "subject": "SC05",
+        "index": 576,
+        "window_id": "recording-bridge|SC4052|s140",
+        "recording": "SC4052",
+        "cache_row_start": 140
+      },
+      {
+        "subject": "SC06",
+        "index": 668,
+        "window_id": "recording-bridge|SC4061|s720",
+        "recording": "SC4061",
+        "cache_row_start": 720
+      },
+      {
+        "subject": "SC08",
+        "index": 897,
+        "window_id": "recording-bridge|SC4082|s20",
+        "recording": "SC4082",
+        "cache_row_start": 20
+      },
+      {
+        "subject": "SC11",
+        "index": 1208,
+        "window_id": "recording-bridge|SC4111|s700",
+        "recording": "SC4111",
+        "cache_row_start": 700
+      },
+      {
+        "subject": "SC13",
+        "index": 1391,
+        "window_id": "recording-bridge|SC4131|s560",
+        "recording": "SC4131",
+        "cache_row_start": 560
+      },
+      {
+        "subject": "SC14",
+        "index": 1479,
+        "window_id": "recording-bridge|SC4142|s260",
+        "recording": "SC4142",
+        "cache_row_start": 260
+      },
+      {
+        "subject": "SC15",
+        "index": 1527,
+        "window_id": "recording-bridge|SC4151|s260",
+        "recording": "SC4151",
+        "cache_row_start": 260
+      },
+      {
+        "subject": "SC17",
+        "index": 1890,
+        "window_id": "recording-bridge|SC4172|s1580",
+        "recording": "SC4172",
+        "cache_row_start": 1580
+      },
+      {
+        "subject": "SC22",
+        "index": 2389,
+        "window_id": "recording-bridge|SC4221|s580",
+        "recording": "SC4221",
+        "cache_row_start": 580
+      },
+      {
+        "subject": "SC23",
+        "index": 2478,
+        "window_id": "recording-bridge|SC4231|s140",
+        "recording": "SC4231",
+        "cache_row_start": 140
+      },
+      {
+        "subject": "SC25",
+        "index": 2814,
+        "window_id": "recording-bridge|SC4251|s740",
+        "recording": "SC4251",
+        "cache_row_start": 740
+      },
+      {
+        "subject": "SC36",
+        "index": 4128,
+        "window_id": "recording-bridge|SC4362|s340",
+        "recording": "SC4362",
+        "cache_row_start": 340
+      },
+      {
+        "subject": "SC38",
+        "index": 4436,
+        "window_id": "recording-bridge|SC4382|s1440",
+        "recording": "SC4382",
+        "cache_row_start": 1440
+      },
+      {
+        "subject": "SC40",
+        "index": 4461,
+        "window_id": "recording-bridge|SC4401|s60",
+        "recording": "SC4401",
+        "cache_row_start": 60
+      },
+      {
+        "subject": "SC46",
+        "index": 5142,
+        "window_id": "recording-bridge|SC4462|s420",
+        "recording": "SC4462",
+        "cache_row_start": 420
+      },
+      {
+        "subject": "SC49",
+        "index": 5561,
+        "window_id": "recording-bridge|SC4491|s420",
+        "recording": "SC4491",
+        "cache_row_start": 420
+      },
+      {
+        "subject": "SC50",
+        "index": 5674,
+        "window_id": "recording-bridge|SC4501|s520",
+        "recording": "SC4501",
+        "cache_row_start": 520
+      },
+      {
+        "subject": "SC53",
+        "index": 6012,
+        "window_id": "recording-bridge|SC4532|s660",
+        "recording": "SC4532",
+        "cache_row_start": 660
+      },
+      {
+        "subject": "SC56",
+        "index": 6346,
+        "window_id": "recording-bridge|SC4562|s0",
+        "recording": "SC4562",
+        "cache_row_start": 0
+      },
+      {
+        "subject": "SC57",
+        "index": 6437,
+        "window_id": "recording-bridge|SC4571|s660",
+        "recording": "SC4571",
+        "cache_row_start": 660
+      },
+      {
+        "subject": "SC58",
+        "index": 6594,
+        "window_id": "recording-bridge|SC4582|s360",
+        "recording": "SC4582",
+        "cache_row_start": 360
+      },
+      {
+        "subject": "SC62",
+        "index": 7109,
+        "window_id": "recording-bridge|SC4621|s240",
+        "recording": "SC4621",
+        "cache_row_start": 240
+      },
+      {
+        "subject": "SC64",
+        "index": 7407,
+        "window_id": "recording-bridge|SC4641|s700",
+        "recording": "SC4641",
+        "cache_row_start": 700
+      },
+      {
+        "subject": "SC65",
+        "index": 7618,
+        "window_id": "recording-bridge|SC4651|s1580",
+        "recording": "SC4651",
+        "cache_row_start": 1580
+      },
+      {
+        "subject": "SC71",
+        "index": 8373,
+        "window_id": "recording-bridge|SC4712|s360",
+        "recording": "SC4712",
+        "cache_row_start": 360
+      },
+      {
+        "subject": "SC75",
+        "index": 9072,
+        "window_id": "recording-bridge|SC4752|s540",
+        "recording": "SC4752",
+        "cache_row_start": 540
+      },
+      {
+        "subject": "SC81",
+        "index": 9678,
+        "window_id": "recording-bridge|SC4812|s740",
+        "recording": "SC4812",
+        "cache_row_start": 740
+      },
+      {
+        "subject": "SC82",
+        "index": 9707,
+        "window_id": "recording-bridge|SC4821|s120",
+        "recording": "SC4821",
+        "cache_row_start": 120
+      }
+    ],
+    "validation_windows": [
+      {
+        "subject": "SC00",
+        "index": 14,
+        "window_id": "recording-bridge|SC4001|s280",
+        "recording": "SC4001",
+        "cache_row_start": 280
+      },
+      {
+        "subject": "SC04",
+        "index": 504,
+        "window_id": "recording-bridge|SC4042|s580",
+        "recording": "SC4042",
+        "cache_row_start": 580
+      },
+      {
+        "subject": "SC07",
+        "index": 790,
+        "window_id": "recording-bridge|SC4072|s300",
+        "recording": "SC4072",
+        "cache_row_start": 300
+      },
+      {
+        "subject": "SC18",
+        "index": 1989,
+        "window_id": "recording-bridge|SC4182|s800",
+        "recording": "SC4182",
+        "cache_row_start": 800
+      },
+      {
+        "subject": "SC20",
+        "index": 2212,
+        "window_id": "recording-bridge|SC4202|s480",
+        "recording": "SC4202",
+        "cache_row_start": 480
+      },
+      {
+        "subject": "SC21",
+        "index": 2251,
+        "window_id": "recording-bridge|SC4211|s220",
+        "recording": "SC4211",
+        "cache_row_start": 220
+      },
+      {
+        "subject": "SC27",
+        "index": 3074,
+        "window_id": "recording-bridge|SC4272|s300",
+        "recording": "SC4272",
+        "cache_row_start": 300
+      },
+      {
+        "subject": "SC28",
+        "index": 3205,
+        "window_id": "recording-bridge|SC4282|s680",
+        "recording": "SC4282",
+        "cache_row_start": 680
+      },
+      {
+        "subject": "SC29",
+        "index": 3250,
+        "window_id": "recording-bridge|SC4291|s500",
+        "recording": "SC4291",
+        "cache_row_start": 500
+      },
+      {
+        "subject": "SC30",
+        "index": 3423,
+        "window_id": "recording-bridge|SC4302|s260",
+        "recording": "SC4302",
+        "cache_row_start": 260
+      },
+      {
+        "subject": "SC32",
+        "index": 3640,
+        "window_id": "recording-bridge|SC4321|s1480",
+        "recording": "SC4321",
+        "cache_row_start": 1480
+      },
+      {
+        "subject": "SC35",
+        "index": 4043,
+        "window_id": "recording-bridge|SC4351|s600",
+        "recording": "SC4351",
+        "cache_row_start": 600
+      },
+      {
+        "subject": "SC41",
+        "index": 4625,
+        "window_id": "recording-bridge|SC4412|s100",
+        "recording": "SC4412",
+        "cache_row_start": 100
+      },
+      {
+        "subject": "SC43",
+        "index": 4758,
+        "window_id": "recording-bridge|SC4431|s120",
+        "recording": "SC4431",
+        "cache_row_start": 120
+      },
+      {
+        "subject": "SC44",
+        "index": 4858,
+        "window_id": "recording-bridge|SC4441|s440",
+        "recording": "SC4441",
+        "cache_row_start": 440
+      },
+      {
+        "subject": "SC45",
+        "index": 4990,
+        "window_id": "recording-bridge|SC4451|s780",
+        "recording": "SC4451",
+        "cache_row_start": 780
+      },
+      {
+        "subject": "SC47",
+        "index": 5241,
+        "window_id": "recording-bridge|SC4472|s160",
+        "recording": "SC4472",
+        "cache_row_start": 160
+      },
+      {
+        "subject": "SC48",
+        "index": 5383,
+        "window_id": "recording-bridge|SC4481|s820",
+        "recording": "SC4481",
+        "cache_row_start": 820
+      },
+      {
+        "subject": "SC52",
+        "index": 5907,
+        "window_id": "recording-bridge|SC4522|s660",
+        "recording": "SC4522",
+        "cache_row_start": 660
+      },
+      {
+        "subject": "SC54",
+        "index": 6064,
+        "window_id": "recording-bridge|SC4541|s640",
+        "recording": "SC4541",
+        "cache_row_start": 640
+      },
+      {
+        "subject": "SC55",
+        "index": 6250,
+        "window_id": "recording-bridge|SC4552|s420",
+        "recording": "SC4552",
+        "cache_row_start": 420
+      },
+      {
+        "subject": "SC59",
+        "index": 6649,
+        "window_id": "recording-bridge|SC4591|s280",
+        "recording": "SC4591",
+        "cache_row_start": 280
+      },
+      {
+        "subject": "SC61",
+        "index": 7054,
+        "window_id": "recording-bridge|SC4612|s220",
+        "recording": "SC4612",
+        "cache_row_start": 220
+      },
+      {
+        "subject": "SC70",
+        "index": 8245,
+        "window_id": "recording-bridge|SC4702|s740",
+        "recording": "SC4702",
+        "cache_row_start": 740
+      },
+      {
+        "subject": "SC72",
+        "index": 8497,
+        "window_id": "recording-bridge|SC4722|s540",
+        "recording": "SC4722",
+        "cache_row_start": 540
+      },
+      {
+        "subject": "SC73",
+        "index": 8561,
+        "window_id": "recording-bridge|SC4731|s680",
+        "recording": "SC4731",
+        "cache_row_start": 680
+      },
+      {
+        "subject": "SC74",
+        "index": 8840,
+        "window_id": "recording-bridge|SC4741|s1260",
+        "recording": "SC4741",
+        "cache_row_start": 1260
+      },
+      {
+        "subject": "SC77",
+        "index": 9386,
+        "window_id": "recording-bridge|SC4772|s40",
+        "recording": "SC4772",
+        "cache_row_start": 40
+      }
+    ],
+    "extra_subjects": [
+      "SC15",
+      "SC17",
+      "SC53",
+      "SC06",
+      "SC50",
+      "SC36",
+      "SC58",
+      "SC49"
+    ],
+    "ordered_train_row_ids": [
+      748,
+      275,
+      1049,
+      671,
+      229,
+      41,
+      827,
+      1060,
+      39,
+      623,
+      420,
+      925,
+      115,
+      633,
+      679,
+      841,
+      553,
+      980,
+      933,
+      513,
+      636,
+      294,
+      413,
+      431,
+      819,
+      719,
+      48,
+      69,
+      109,
+      972,
+      715,
+      603,
+      245,
+      826,
+      702,
+      465,
+      47,
+      952,
+      349,
+      562,
+      978,
+      760,
+      756,
+      168,
+      1048,
+      146,
+      883,
+      838,
+      500,
+      280,
+      390,
+      165,
+      436,
+      427,
+      54,
+      586,
+      750,
+      120,
+      703,
+      598,
+      521,
+      689,
+      0,
+      107,
+      485,
+      809,
+      260,
+      1026,
+      463,
+      774,
+      628,
+      960,
+      71,
+      789,
+      248,
+      499,
+      974,
+      10,
+      299,
+      393,
+      527,
+      1051,
+      881,
+      733,
+      519,
+      953,
+      627,
+      247,
+      981,
+      469,
+      293,
+      43,
+      346,
+      979,
+      1002,
+      632,
+      73,
+      292,
+      525,
+      134,
+      401,
+      887,
+      847,
+      230,
+      905,
+      816,
+      906,
+      1020,
+      573,
+      782,
+      87,
+      424,
+      996,
+      795,
+      270,
+      749,
+      174,
+      445,
+      232,
+      822,
+      658,
+      865,
+      220,
+      489,
+      942,
+      549,
+      209,
+      185,
+      858,
+      958,
+      28,
+      697,
+      871,
+      1022,
+      330,
+      548,
+      1044,
+      574,
+      85,
+      803,
+      175,
+      977,
+      1013,
+      446,
+      651,
+      755,
+      554,
+      422,
+      837,
+      137,
+      584,
+      410,
+      1004,
+      563,
+      913,
+      93,
+      836,
+      710,
+      558,
+      754,
+      295,
+      501,
+      274,
+      845,
+      902,
+      654,
+      550,
+      673,
+      157,
+      206,
+      510,
+      477,
+      806,
+      161,
+      433,
+      456,
+      359,
+      593,
+      537,
+      540,
+      698,
+      663,
+      317,
+      152,
+      597,
+      358,
+      999,
+      219,
+      319,
+      935,
+      217,
+      177,
+      740,
+      257,
+      639,
+      848,
+      283,
+      924,
+      517,
+      429,
+      729,
+      443,
+      336,
+      368,
+      289,
+      40,
+      68,
+      970,
+      922,
+      38,
+      794,
+      388,
+      278,
+      128,
+      637,
+      400,
+      409,
+      741,
+      65,
+      622,
+      494,
+      307,
+      1017,
+      86,
+      585,
+      498,
+      665,
+      239,
+      660,
+      22,
+      661,
+      79,
+      737,
+      734,
+      588,
+      1034,
+      305,
+      624,
+      155,
+      163,
+      876,
+      1014,
+      706,
+      199,
+      717,
+      403,
+      791,
+      276,
+      197,
+      818,
+      515,
+      324,
+      95,
+      866,
+      342,
+      15,
+      929,
+      76,
+      862,
+      557,
+      823,
+      909,
+      496,
+      767,
+      783,
+      997,
+      190,
+      868,
+      125,
+      382,
+      57,
+      253,
+      705,
+      832,
+      98,
+      764,
+      66,
+      205,
+      753,
+      727,
+      542,
+      114,
+      704,
+      333,
+      111,
+      200,
+      2,
+      934,
+      941,
+      917,
+      874,
+      526,
+      72,
+      212,
+      181,
+      1012,
+      11,
+      251,
+      595,
+      406,
+      786,
+      272,
+      142,
+      397,
+      973,
+      475,
+      1039,
+      252,
+      233,
+      123,
+      610,
+      238,
+      412,
+      24,
+      931,
+      884,
+      106,
+      700,
+      992,
+      959,
+      203,
+      743,
+      722,
+      348,
+      668,
+      267,
+      64,
+      3,
+      647,
+      643,
+      126,
+      435,
+      613,
+      870,
+      928,
+      179,
+      779,
+      1033,
+      852,
+      662,
+      5,
+      539,
+      411,
+      6,
+      824,
+      329,
+      117,
+      923,
+      589,
+      547,
+      844,
+      810,
+      670,
+      193,
+      971,
+      811,
+      141,
+      67,
+      386,
+      473,
+      646,
+      256,
+      143,
+      604,
+      309,
+      30,
+      897,
+      364,
+      921,
+      101,
+      373,
+      516,
+      1028,
+      33,
+      467,
+      615,
+      894,
+      172,
+      80,
+      243,
+      543,
+      440,
+      326,
+      813,
+      701,
+      1050,
+      370,
+      967,
+      434,
+      116,
+      12,
+      830,
+      988,
+      855,
+      361,
+      875,
+      479,
+      886,
+      1041,
+      235,
+      776,
+      690,
+      286,
+      354,
+      575,
+      956,
+      357,
+      169,
+      544,
+      459,
+      176,
+      391,
+      1053,
+      476,
+      684,
+      851,
+      831,
+      216,
+      20,
+      301,
+      920,
+      765,
+      218,
+      590,
+      1061,
+      308,
+      328,
+      122,
+      600,
+      757,
+      139,
+      269,
+      1009,
+      334,
+      892,
+      327,
+      707,
+      716,
+      581,
+      608,
+      634,
+      352,
+      447,
+      16,
+      1008,
+      183,
+      950,
+      108,
+      903,
+      371,
+      777,
+      474,
+      438,
+      518,
+      576,
+      478,
+      907,
+      448,
+      335,
+      468,
+      620,
+      762,
+      1021,
+      180,
+      88,
+      675,
+      1016,
+      425,
+      612,
+      618,
+      649,
+      360,
+      77,
+      367,
+      918,
+      793,
+      466,
+      900,
+      94,
+      943,
+      787,
+      296,
+      241,
+      339,
+      1045,
+      559,
+      471,
+      255,
+      450,
+      572,
+      201,
+      825,
+      404,
+      995,
+      538,
+      678,
+      511,
+      9,
+      414,
+      118,
+      1056,
+      724,
+      332,
+      365,
+      25,
+      768,
+      210,
+      1031,
+      676,
+      196,
+      55,
+      1030
+    ],
+    "batch_size": 8,
+    "validation_rows_by_span": [
+      1064,
+      1064,
+      1008
+    ]
+  },
+  "h4_pilot": {
+    "use_h3_windows_by_subject": true,
+    "train_subjects": [
+      "SC58",
+      "SC50",
+      "SC08",
+      "SC65"
+    ],
+    "validation_subjects": [
+      "SC54",
+      "SC28",
+      "SC77",
+      "SC55"
+    ],
+    "write_ordinals": [
+      60,
+      180
+    ],
+    "actions_per_state": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "additional_fifo_repeats_per_state": 1,
+    "total_branch_evaluations": 160
+  },
+  "h4_selector": {
+    "train_windows": [
+      {
+        "subject": "SC05",
+        "index": 584,
+        "window_id": "recording-bridge|SC4052|s300",
+        "recording": "SC4052",
+        "cache_row_start": 300
+      },
+      {
+        "subject": "SC05",
+        "index": 554,
+        "window_id": "recording-bridge|SC4051|s380",
+        "recording": "SC4051",
+        "cache_row_start": 380
+      },
+      {
+        "subject": "SC06",
+        "index": 662,
+        "window_id": "recording-bridge|SC4061|s600",
+        "recording": "SC4061",
+        "cache_row_start": 600
+      },
+      {
+        "subject": "SC06",
+        "index": 708,
+        "window_id": "recording-bridge|SC4062|s660",
+        "recording": "SC4062",
+        "cache_row_start": 660
+      },
+      {
+        "subject": "SC08",
+        "index": 919,
+        "window_id": "recording-bridge|SC4082|s460",
+        "recording": "SC4082",
+        "cache_row_start": 460
+      },
+      {
+        "subject": "SC08",
+        "index": 935,
+        "window_id": "recording-bridge|SC4082|s780",
+        "recording": "SC4082",
+        "cache_row_start": 780
+      },
+      {
+        "subject": "SC11",
+        "index": 1230,
+        "window_id": "recording-bridge|SC4112|s200",
+        "recording": "SC4112",
+        "cache_row_start": 200
+      },
+      {
+        "subject": "SC11",
+        "index": 1174,
+        "window_id": "recording-bridge|SC4111|s20",
+        "recording": "SC4111",
+        "cache_row_start": 20
+      },
+      {
+        "subject": "SC13",
+        "index": 1392,
+        "window_id": "recording-bridge|SC4131|s580",
+        "recording": "SC4131",
+        "cache_row_start": 580
+      },
+      {
+        "subject": "SC13",
+        "index": 1411,
+        "window_id": "recording-bridge|SC4131|s960",
+        "recording": "SC4131",
+        "cache_row_start": 960
+      },
+      {
+        "subject": "SC14",
+        "index": 1488,
+        "window_id": "recording-bridge|SC4142|s440",
+        "recording": "SC4142",
+        "cache_row_start": 440
+      },
+      {
+        "subject": "SC14",
+        "index": 1512,
+        "window_id": "recording-bridge|SC4142|s920",
+        "recording": "SC4142",
+        "cache_row_start": 920
+      },
+      {
+        "subject": "SC15",
+        "index": 1565,
+        "window_id": "recording-bridge|SC4152|s60",
+        "recording": "SC4152",
+        "cache_row_start": 60
+      },
+      {
+        "subject": "SC15",
+        "index": 1633,
+        "window_id": "recording-bridge|SC4152|s1420",
+        "recording": "SC4152",
+        "cache_row_start": 1420
+      },
+      {
+        "subject": "SC17",
+        "index": 1797,
+        "window_id": "recording-bridge|SC4171|s740",
+        "recording": "SC4171",
+        "cache_row_start": 740
+      },
+      {
+        "subject": "SC17",
+        "index": 1784,
+        "window_id": "recording-bridge|SC4171|s480",
+        "recording": "SC4171",
+        "cache_row_start": 480
+      },
+      {
+        "subject": "SC22",
+        "index": 2456,
+        "window_id": "recording-bridge|SC4222|s820",
+        "recording": "SC4222",
+        "cache_row_start": 820
+      },
+      {
+        "subject": "SC22",
+        "index": 2460,
+        "window_id": "recording-bridge|SC4222|s900",
+        "recording": "SC4222",
+        "cache_row_start": 900
+      },
+      {
+        "subject": "SC23",
+        "index": 2559,
+        "window_id": "recording-bridge|SC4232|s840",
+        "recording": "SC4232",
+        "cache_row_start": 840
+      },
+      {
+        "subject": "SC23",
+        "index": 2554,
+        "window_id": "recording-bridge|SC4232|s740",
+        "recording": "SC4232",
+        "cache_row_start": 740
+      },
+      {
+        "subject": "SC25",
+        "index": 2871,
+        "window_id": "recording-bridge|SC4252|s900",
+        "recording": "SC4252",
+        "cache_row_start": 900
+      },
+      {
+        "subject": "SC25",
+        "index": 2833,
+        "window_id": "recording-bridge|SC4252|s140",
+        "recording": "SC4252",
+        "cache_row_start": 140
+      },
+      {
+        "subject": "SC36",
+        "index": 4142,
+        "window_id": "recording-bridge|SC4362|s620",
+        "recording": "SC4362",
+        "cache_row_start": 620
+      },
+      {
+        "subject": "SC36",
+        "index": 4137,
+        "window_id": "recording-bridge|SC4362|s520",
+        "recording": "SC4362",
+        "cache_row_start": 520
+      },
+      {
+        "subject": "SC38",
+        "index": 4358,
+        "window_id": "recording-bridge|SC4381|s1660",
+        "recording": "SC4381",
+        "cache_row_start": 1660
+      },
+      {
+        "subject": "SC38",
+        "index": 4331,
+        "window_id": "recording-bridge|SC4381|s1120",
+        "recording": "SC4381",
+        "cache_row_start": 1120
+      },
+      {
+        "subject": "SC40",
+        "index": 4539,
+        "window_id": "recording-bridge|SC4402|s540",
+        "recording": "SC4402",
+        "cache_row_start": 540
+      },
+      {
+        "subject": "SC40",
+        "index": 4547,
+        "window_id": "recording-bridge|SC4402|s700",
+        "recording": "SC4402",
+        "cache_row_start": 700
+      },
+      {
+        "subject": "SC46",
+        "index": 5116,
+        "window_id": "recording-bridge|SC4461|s900",
+        "recording": "SC4461",
+        "cache_row_start": 900
+      },
+      {
+        "subject": "SC46",
+        "index": 5164,
+        "window_id": "recording-bridge|SC4462|s860",
+        "recording": "SC4462",
+        "cache_row_start": 860
+      },
+      {
+        "subject": "SC49",
+        "index": 5602,
+        "window_id": "recording-bridge|SC4492|s120",
+        "recording": "SC4492",
+        "cache_row_start": 120
+      },
+      {
+        "subject": "SC49",
+        "index": 5640,
+        "window_id": "recording-bridge|SC4492|s880",
+        "recording": "SC4492",
+        "cache_row_start": 880
+      },
+      {
+        "subject": "SC50",
+        "index": 5704,
+        "window_id": "recording-bridge|SC4501|s1120",
+        "recording": "SC4501",
+        "cache_row_start": 1120
+      },
+      {
+        "subject": "SC50",
+        "index": 5758,
+        "window_id": "recording-bridge|SC4502|s860",
+        "recording": "SC4502",
+        "cache_row_start": 860
+      },
+      {
+        "subject": "SC53",
+        "index": 6001,
+        "window_id": "recording-bridge|SC4532|s440",
+        "recording": "SC4532",
+        "cache_row_start": 440
+      },
+      {
+        "subject": "SC53",
+        "index": 5926,
+        "window_id": "recording-bridge|SC4531|s40",
+        "recording": "SC4531",
+        "cache_row_start": 40
+      },
+      {
+        "subject": "SC56",
+        "index": 6358,
+        "window_id": "recording-bridge|SC4562|s240",
+        "recording": "SC4562",
+        "cache_row_start": 240
+      },
+      {
+        "subject": "SC56",
+        "index": 6382,
+        "window_id": "recording-bridge|SC4562|s720",
+        "recording": "SC4562",
+        "cache_row_start": 720
+      },
+      {
+        "subject": "SC57",
+        "index": 6480,
+        "window_id": "recording-bridge|SC4572|s280",
+        "recording": "SC4572",
+        "cache_row_start": 280
+      },
+      {
+        "subject": "SC57",
+        "index": 6433,
+        "window_id": "recording-bridge|SC4571|s580",
+        "recording": "SC4571",
+        "cache_row_start": 580
+      },
+      {
+        "subject": "SC58",
+        "index": 6593,
+        "window_id": "recording-bridge|SC4582|s340",
+        "recording": "SC4582",
+        "cache_row_start": 340
+      },
+      {
+        "subject": "SC58",
+        "index": 6557,
+        "window_id": "recording-bridge|SC4581|s720",
+        "recording": "SC4581",
+        "cache_row_start": 720
+      },
+      {
+        "subject": "SC62",
+        "index": 7211,
+        "window_id": "recording-bridge|SC4622|s820",
+        "recording": "SC4622",
+        "cache_row_start": 820
+      },
+      {
+        "subject": "SC62",
+        "index": 7172,
+        "window_id": "recording-bridge|SC4622|s40",
+        "recording": "SC4622",
+        "cache_row_start": 40
+      },
+      {
+        "subject": "SC64",
+        "index": 7404,
+        "window_id": "recording-bridge|SC4641|s640",
+        "recording": "SC4641",
+        "cache_row_start": 640
+      },
+      {
+        "subject": "SC64",
+        "index": 7420,
+        "window_id": "recording-bridge|SC4641|s960",
+        "recording": "SC4641",
+        "cache_row_start": 960
+      },
+      {
+        "subject": "SC65",
+        "index": 7649,
+        "window_id": "recording-bridge|SC4651|s2200",
+        "recording": "SC4651",
+        "cache_row_start": 2200
+      },
+      {
+        "subject": "SC65",
+        "index": 7559,
+        "window_id": "recording-bridge|SC4651|s400",
+        "recording": "SC4651",
+        "cache_row_start": 400
+      },
+      {
+        "subject": "SC71",
+        "index": 8338,
+        "window_id": "recording-bridge|SC4711|s1080",
+        "recording": "SC4711",
+        "cache_row_start": 1080
+      },
+      {
+        "subject": "SC71",
+        "index": 8294,
+        "window_id": "recording-bridge|SC4711|s200",
+        "recording": "SC4711",
+        "cache_row_start": 200
+      },
+      {
+        "subject": "SC75",
+        "index": 9025,
+        "window_id": "recording-bridge|SC4751|s1660",
+        "recording": "SC4751",
+        "cache_row_start": 1660
+      },
+      {
+        "subject": "SC75",
+        "index": 8974,
+        "window_id": "recording-bridge|SC4751|s640",
+        "recording": "SC4751",
+        "cache_row_start": 640
+      },
+      {
+        "subject": "SC81",
+        "index": 9608,
+        "window_id": "recording-bridge|SC4811|s640",
+        "recording": "SC4811",
+        "cache_row_start": 640
+      },
+      {
+        "subject": "SC81",
+        "index": 9610,
+        "window_id": "recording-bridge|SC4811|s680",
+        "recording": "SC4811",
+        "cache_row_start": 680
+      },
+      {
+        "subject": "SC82",
+        "index": 9814,
+        "window_id": "recording-bridge|SC4822|s540",
+        "recording": "SC4822",
+        "cache_row_start": 540
+      },
+      {
+        "subject": "SC82",
+        "index": 9724,
+        "window_id": "recording-bridge|SC4821|s460",
+        "recording": "SC4821",
+        "cache_row_start": 460
+      }
+    ],
+    "train_write_ordinals": [
+      60,
+      120,
+      180,
+      240
+    ],
+    "direct_holdout_windows": [
+      {
+        "subject": "SC00",
+        "index": 28,
+        "window_id": "recording-bridge|SC4001|s560",
+        "recording": "SC4001",
+        "cache_row_start": 560
+      },
+      {
+        "subject": "SC04",
+        "index": 467,
+        "window_id": "recording-bridge|SC4041|s1080",
+        "recording": "SC4041",
+        "cache_row_start": 1080
+      },
+      {
+        "subject": "SC20",
+        "index": 2145,
+        "window_id": "recording-bridge|SC4201|s180",
+        "recording": "SC4201",
+        "cache_row_start": 180
+      },
+      {
+        "subject": "SC21",
+        "index": 2290,
+        "window_id": "recording-bridge|SC4211|s1000",
+        "recording": "SC4211",
+        "cache_row_start": 1000
+      },
+      {
+        "subject": "SC27",
+        "index": 3094,
+        "window_id": "recording-bridge|SC4272|s700",
+        "recording": "SC4272",
+        "cache_row_start": 700
+      },
+      {
+        "subject": "SC35",
+        "index": 4098,
+        "window_id": "recording-bridge|SC4352|s720",
+        "recording": "SC4352",
+        "cache_row_start": 720
+      },
+      {
+        "subject": "SC41",
+        "index": 4660,
+        "window_id": "recording-bridge|SC4412|s800",
+        "recording": "SC4412",
+        "cache_row_start": 800
+      },
+      {
+        "subject": "SC47",
+        "index": 5229,
+        "window_id": "recording-bridge|SC4471|s1120",
+        "recording": "SC4471",
+        "cache_row_start": 1120
+      },
+      {
+        "subject": "SC52",
+        "index": 5904,
+        "window_id": "recording-bridge|SC4522|s600",
+        "recording": "SC4522",
+        "cache_row_start": 600
+      },
+      {
+        "subject": "SC72",
+        "index": 8428,
+        "window_id": "recording-bridge|SC4721|s200",
+        "recording": "SC4721",
+        "cache_row_start": 200
+      },
+      {
+        "subject": "SC73",
+        "index": 8535,
+        "window_id": "recording-bridge|SC4731|s160",
+        "recording": "SC4731",
+        "cache_row_start": 160
+      },
+      {
+        "subject": "SC74",
+        "index": 8939,
+        "window_id": "recording-bridge|SC4742|s1020",
+        "recording": "SC4742",
+        "cache_row_start": 1020
+      }
+    ],
+    "planning_holdout_windows": [
+      {
+        "subject": "SC07",
+        "index": 779,
+        "window_id": "recording-bridge|SC4072|s80",
+        "recording": "SC4072",
+        "cache_row_start": 80
+      },
+      {
+        "subject": "SC18",
+        "index": 1973,
+        "window_id": "recording-bridge|SC4182|s480",
+        "recording": "SC4182",
+        "cache_row_start": 480
+      },
+      {
+        "subject": "SC29",
+        "index": 3340,
+        "window_id": "recording-bridge|SC4292|s1160",
+        "recording": "SC4292",
+        "cache_row_start": 1160
+      },
+      {
+        "subject": "SC30",
+        "index": 3424,
+        "window_id": "recording-bridge|SC4302|s280",
+        "recording": "SC4302",
+        "cache_row_start": 280
+      },
+      {
+        "subject": "SC32",
+        "index": 3588,
+        "window_id": "recording-bridge|SC4321|s440",
+        "recording": "SC4321",
+        "cache_row_start": 440
+      },
+      {
+        "subject": "SC43",
+        "index": 4761,
+        "window_id": "recording-bridge|SC4431|s180",
+        "recording": "SC4431",
+        "cache_row_start": 180
+      },
+      {
+        "subject": "SC44",
+        "index": 4879,
+        "window_id": "recording-bridge|SC4441|s860",
+        "recording": "SC4441",
+        "cache_row_start": 860
+      },
+      {
+        "subject": "SC45",
+        "index": 5025,
+        "window_id": "recording-bridge|SC4452|s260",
+        "recording": "SC4452",
+        "cache_row_start": 260
+      },
+      {
+        "subject": "SC48",
+        "index": 5434,
+        "window_id": "recording-bridge|SC4481|s1840",
+        "recording": "SC4481",
+        "cache_row_start": 1840
+      },
+      {
+        "subject": "SC59",
+        "index": 6671,
+        "window_id": "recording-bridge|SC4591|s720",
+        "recording": "SC4591",
+        "cache_row_start": 720
+      },
+      {
+        "subject": "SC61",
+        "index": 6960,
+        "window_id": "recording-bridge|SC4611|s0",
+        "recording": "SC4611",
+        "cache_row_start": 0
+      },
+      {
+        "subject": "SC70",
+        "index": 8153,
+        "window_id": "recording-bridge|SC4701|s620",
+        "recording": "SC4701",
+        "cache_row_start": 620
+      }
+    ],
+    "holdout_write_ordinals": [
+      60,
+      180
+    ],
+    "actions_per_state": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "additional_fifo_repeats_per_state": 1,
+    "train_states": 224,
+    "direct_holdout_states": 24,
+    "planning_holdout_states": 24,
+    "total_branch_evaluations_if_all_used": 2720
+  }
+}

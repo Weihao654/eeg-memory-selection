@@ -32,6 +32,8 @@ class EEGFMConfig:
     writer_window: int = 8
     memory_bank_size: int = 8
     write_every_n_steps: int = 4
+    memory_retention: str = "fifo"
+    retention_actions: tuple[tuple[int, int], ...] = ()
 
     codebook_size: int = 2048
     predictor_hidden_dim: int = 256
@@ -45,6 +47,15 @@ class EEGFMConfig:
 
     def __post_init__(self) -> None:
         self.patch_kernel_sizes = tuple(self.patch_kernel_sizes)
+        self.retention_actions = tuple(tuple(pair) for pair in self.retention_actions)
+        if self.memory_retention not in ("fifo", "r4h4"):
+            raise ValueError("memory_retention must be fifo or r4h4")
+        if self.memory_retention == "fifo" and self.retention_actions:
+            raise ValueError("FIFO cannot apply a scripted eviction")
+        if self.memory_retention == "r4h4" and (self.memory_bank_size, self.write_every_n_steps) != (8, 4):
+            raise ValueError("R4/H4 requires eight slots and a four-chunk write period")
+        if len(dict(self.retention_actions)) != len(self.retention_actions):
+            raise ValueError("Duplicate write ordinal in retention_actions")
         if self.fast_num_layers < 1 or self.slow_num_layers < 1:
             raise ValueError("fast_num_layers and slow_num_layers must both be at least 1.")
         if self.fast_expand_factor < 1 or self.slow_expand_factor < 1:

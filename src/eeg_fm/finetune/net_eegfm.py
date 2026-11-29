@@ -119,7 +119,7 @@ class Model(nn.Module):
         fused = self.backbone(chunks, self._metadata(b, x.device))
         return self._grid(fused, b)
 
-    def tokens_continuous(self, x):
+    def _continuous_chunks(self, x):
         b, l, c, t = x.shape
         assert self.stride == self.chunk, (
             f"tokens_continuous requires stride==chunk (no overlap), got "
@@ -136,11 +136,26 @@ class Model(nn.Module):
             chunks = chunks.view(b, l * self.n_steps, c, self.chunk)
         else:
             raise ValueError(f"unknown cont_normalize {self.cont_normalize!r}")
-        fused = self.backbone(chunks, self._metadata(b, x.device))
+        return chunks
+
+    def frontend_continuous(self, x):
+        chunks = self._continuous_chunks(x)
+        segments = self.backbone._frontend_segments(chunks, self._metadata(x.size(0), x.device))
+        return torch.cat([summed.reshape(b, n, c, -1) for b, n, c, summed in segments], dim=1)
+
+    def tokens_continuous(self, x, *, return_frontend=False):
+        b, l = x.shape[:2]
+        chunks = self._continuous_chunks(x)
+        metadata = self._metadata(b, x.device)
+        if return_frontend:
+            fused, frontend = self.backbone(chunks, metadata, return_frontend=True)
+        else:
+            fused = self.backbone(chunks, metadata)
         d = fused.size(2)
-        return (fused.view(b, self.C, l, self.n_steps, d)
-                     .permute(0, 2, 1, 3, 4)
-                     .reshape(b * l, self.C * self.n_steps, d))
+        tokens = (fused.view(b, self.C, l, self.n_steps, d)
+                       .permute(0, 2, 1, 3, 4)
+                       .reshape(b * l, self.C * self.n_steps, d))
+        return (tokens, frontend) if return_frontend else tokens
 
     def forward(self, x):
         return self.classifier(self.tokens(x))

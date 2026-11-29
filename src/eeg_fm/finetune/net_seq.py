@@ -2,6 +2,7 @@
 
 import torch.nn as nn
 
+from eeg_fm.finetune.forecast_auxiliary import ForecastAuxiliary
 from eeg_fm.finetune.heads import StreamContextHead
 
 
@@ -20,6 +21,16 @@ class SeqModel(nn.Module):
 
     def forward(self, x, valid_mask=None):
         return self.context(self.encode(x), valid_mask)
+
+    def attach_forecast_auxiliary(self):
+        self.forecast_auxiliary = ForecastAuxiliary(self.base.cfg.token_dim)
+
+    def forward_with_forecast(self, x, valid_mask, epoch_indices):
+        tokens, frontend = self.base.tokens_continuous(x, return_frontend=True)
+        encoded = self.st_head.readout(tokens).view(*x.shape[:2], -1)
+        logits = self.context(encoded, valid_mask)
+        loss, counts = self.forecast_auxiliary(frontend, valid_mask, epoch_indices, ~self.base._missing.bool())
+        return logits, loss, counts
 
 
 class SingleEpochModel(nn.Module):

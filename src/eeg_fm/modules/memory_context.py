@@ -25,6 +25,7 @@ class MemoryContext(nn.Module):
         memory_tokens: torch.Tensor,
         slot_index: torch.Tensor,
         capacity: int,
+        keep_mask: torch.Tensor | None = None,
     ) -> torch.Tensor:
         b, s, _ = fast_states.shape
         k_total = memory_tokens.size(1)
@@ -43,8 +44,16 @@ class MemoryContext(nn.Module):
 
         slot = slot_index.to(device=fast_states.device).view(1, s, 1)
         arange = torch.arange(k_total, device=fast_states.device).view(1, 1, k_total)
-        valid = (arange <= slot) & (arange > slot - capacity)
-        has_memory = (slot_index.to(device=fast_states.device) >= 0).view(1, s, 1)
+        if keep_mask is None:
+            valid = (arange <= slot) & (arange > slot - capacity)
+            has_memory = slot >= 0
+        else:
+            if keep_mask.shape != (b, s, k_total) or keep_mask.dtype != torch.bool:
+                raise ValueError("Expected a boolean reader mask with shape [B*C, chunks, writes]")
+            if (keep_mask & (arange > slot)).any() or (keep_mask.sum(-1) > capacity).any():
+                raise ValueError("The reader mask selects a future write or exceeds capacity")
+            valid = keep_mask
+            has_memory = valid.any(dim=-1, keepdim=True)
 
         scores = scores.masked_fill(~valid, float("-inf"))
         scores = torch.where(has_memory, scores, torch.zeros_like(scores))

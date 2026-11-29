@@ -8,6 +8,7 @@ from eeg_fm.config import EEGFMConfig
 from eeg_fm.modules.fast_backbone import FastCausalMamba
 from eeg_fm.modules.heads import FutureTokenPredictor
 from eeg_fm.modules.memory_context import MemoryContext
+from eeg_fm.modules.four_plus_four import FourPlusFour
 from eeg_fm.modules.memory_writer import MemoryWriter
 from eeg_fm.modules.metadata import MetadataEncoder
 from eeg_fm.modules.readout import SplicedReadout
@@ -21,6 +22,7 @@ class EEGFM(nn.Module):
     def __init__(self, config: EEGFMConfig) -> None:
         super().__init__()
         self.config = config
+        self.memory_policy = FourPlusFour.from_config(config)
         self.signal_patch_encoder = SignalPatchEncoder(config)
         self.metadata_encoder = MetadataEncoder(config)
         self.spatial_mixer = LightweightSpatialMixer(config)
@@ -62,12 +64,20 @@ class EEGFM(nn.Module):
         self,
         chunks: torch.Tensor,
         metadata: EEGMetadataBatch,
-    ) -> torch.Tensor:
+        *,
+        return_frontend: bool = False,
+    ):
         segments = []
+        frontend = []
         for batch_size, seg, num_channels, summed in self._frontend_segments(chunks, metadata):
             channel_tokens = self.spatial_mixer.norm(summed)
             segments.append(channel_tokens.view(batch_size, seg, num_channels, -1))
-        return torch.cat(segments, dim=1)
+            if return_frontend:
+                frontend.append(summed.view(batch_size, seg, num_channels, -1))
+        encoded = torch.cat(segments, dim=1)
+        if return_frontend:
+            return encoded, torch.cat(frontend, dim=1)
+        return encoded
 
     def _memory_slot_index(self, num_steps: int, device: torch.device) -> torch.Tensor:
         n = self.config.write_every_n_steps
@@ -79,8 +89,10 @@ class EEGFM(nn.Module):
         chunks: torch.Tensor,
         metadata: EEGMetadataBatch,
     ) -> torch.Tensor:
-        batch_size, num_steps, num_channels, _ = chunks.shape
-        channel_tokens = self.encode_sequence(chunks, metadata)
+        return self._scan_fast(self.encode_sequence(chunks, metadata), metadata)
+
+    def _scan_fast(self, channel_tokens, metadata):
+        batch_size, num_steps, num_channels, _ = channel_tokens.shape
         chunk_tokens = channel_tokens.permute(0, 2, 1, 3).reshape(
             batch_size * num_channels,
             num_steps,
@@ -88,7 +100,7 @@ class EEGFM(nn.Module):
         )
         missing = metadata.missing_mask
         if missing is not None:
-            missing = missing.to(chunks.device)
+            missing = missing.to(channel_tokens.device)
         fast_states = self.fast_backbone.forward_sequence(
             chunk_tokens,
             num_channels=num_channels,
@@ -178,6 +190,7 @@ class EEGFM(nn.Module):
         slow_states: torch.Tensor,
         memory_tokens: torch.Tensor | None,
         slot_index: torch.Tensor,
+        keep_mask: torch.Tensor | None = None,
     ) -> torch.Tensor:
         tokens = memory_tokens
         if tokens is None:
@@ -187,6 +200,7 @@ class EEGFM(nn.Module):
             tokens,
             slot_index,
             self.config.memory_bank_size,
+            keep_mask,
         )
         return slow_states + context
 
@@ -194,17 +208,32 @@ class EEGFM(nn.Module):
         self,
         chunks: torch.Tensor,
         metadata: EEGMetadataBatch,
-    ) -> torch.Tensor:
-        _, num_steps, _, _ = chunks.shape
+        *,
+        return_frontend: bool = False,
+    ):
+        batch, num_steps, channels, _ = chunks.shape
         device = chunks.device
-        fast_states = self._encode_fast_sequence(chunks, metadata)
+        if return_frontend:
+            encoded, frontend = self.encode_sequence(chunks, metadata, return_frontend=True)
+            fast_states = self._scan_fast(encoded, metadata)
+        else:
+            fast_states = self._encode_fast_sequence(chunks, metadata)
         memory_tokens = self._write_memory(fast_states)
         slot_index = self._memory_slot_index(num_steps, device)
         slow_states = self._scan_slow_sequence(fast_states, memory_tokens, slot_index)
+        keep_mask = None
+        if self.memory_policy is not None and memory_tokens is not None:
+            missing = metadata.missing_mask
+            available = None if missing is None else ~missing.to(device=device, dtype=torch.bool).reshape(-1)
+            keep_mask = self.memory_policy.sequence_mask(
+                self.config, memory_tokens, slot_index, batch, channels, available
+            )
         slow_states = self._add_memory_context(
             fast_states,
             slow_states,
             memory_tokens,
             slot_index,
+            keep_mask,
         )
-        return self.readout(fast_states, slow_states)
+        readout = self.readout(fast_states, slow_states)
+        return (readout, frontend) if return_frontend else readout

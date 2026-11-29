@@ -6,7 +6,7 @@ import torch
 
 from eeg_fm.modules.memory_bank import MemoryBank
 from eeg_fm.modules.short_queue import ShortQueue
-from eeg_fm.state import MambaBlockState, MambaStackState
+from eeg_fm.state import MambaBlockState, MambaStackState, SequenceBuffer
 
 
 class StreamRunner:
@@ -26,10 +26,15 @@ class StreamRunner:
         self.fast_state = self.m.fast_backbone.init_state(eb, device=self.dev, dtype=self.dtype)
         self.slow_state = self.m.slow_backbone.init_state(eb, device=self.dev, dtype=self.dtype)
         self.queue = self.short_queue.init_state(eb, device=self.dev, dtype=self.dtype)
-        self.bank = self.memory_bank.init_state(eb, device=self.dev, dtype=self.dtype)
+        self.policy = getattr(self.m, "memory_policy", None)
+        if self.policy is None:
+            self.bank = self.memory_bank.init_state(eb, device=self.dev, dtype=self.dtype)
+        else:
+            self.bank = self.policy.empty(self.cfg, self.B, self.C, self.dev, self.dtype)
         self.slow_out = None
         self.missing = (self.md.missing_mask.to(self.dev)
                         if self.md.missing_mask is not None else None)
+        self.available = None if self.missing is None else ~self.missing.bool().reshape(-1)
 
     def state_bytes(self) -> int:
         n = 0
@@ -71,12 +76,24 @@ class StreamRunner:
             mk = self.m.memory_writer(win)
             s_out, self.slow_state = self.m.slow_backbone.forward_step(mk, self.slow_state)
             self.slow_out = s_out
-            self.bank = self.memory_bank.append(self.bank, mk)
+            if self.policy is None:
+                self.bank = self.memory_bank.append(self.bank, mk)
+            else:
+                write = (self.t + 1) // cfg.write_every_n_steps
+                self.bank = self.policy.advance(self.bank, write, mk, self.available)
 
         Ds = cfg.slow_dim
         slow = (self.slow_out if self.slow_out is not None
                 else torch.zeros(self.B * self.C, Ds, device=self.dev, dtype=h.dtype))
-        slow = slow + self.m.memory_context(h, self.bank)
+        bank = self.bank
+        if self.policy is not None:
+            # Available channels have a common fill length, missing channels never write.
+            length = min((self.t + 1) // cfg.write_every_n_steps, self.cfg.memory_bank_size)
+            bank = SequenceBuffer(self.bank.values, length)
+        context = self.m.memory_context(h, bank)
+        if self.policy is not None and self.available is not None:
+            context = context * self.available.unsqueeze(-1)
+        slow = slow + context
         self.t += 1
         return self.m.readout(h, slow)
 

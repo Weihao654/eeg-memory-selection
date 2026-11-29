@@ -95,6 +95,8 @@ class PretrainTrainer:
         dataloader,
         config: PretrainConfig,
         val_dataloader=None,
+        *,
+        wandb_offline: bool = False,
     ) -> None:
         self.raw_model = model
         self.dataloader = dataloader
@@ -143,6 +145,8 @@ class PretrainTrainer:
         self.scaler = torch.amp.GradScaler(enabled=self.amp_dtype == torch.float16)
         self.global_step = 0
         self.best_val_loss: float | None = None
+        self._wandb_run = None
+        self._wandb_offline = wandb_offline
 
     def _assert_grad_coverage(self) -> None:
         if getattr(self, "_grad_coverage_checked", False):
@@ -288,6 +292,37 @@ class PretrainTrainer:
         self.model.train()
         return metrics
 
+    def _init_wandb(self) -> None:
+        """Lazily import wandb and start an offline run. Only called on main process."""
+        if not self._wandb_offline or not is_main_process():
+            return
+        try:
+            import wandb
+        except ImportError:
+            raise ImportError(
+                "wandb is required for --wandb-offline. "
+                "Install it with: pip install -e '.[wandb]'"
+            )
+        self._wandb_run = wandb.init(
+            project="neurduo-eeg",
+            mode="offline",
+            dir=str(self.output_dir.resolve()),
+            settings=wandb.Settings(console="off", disable_git=True, disable_code=True,
+                                    x_disable_meta=True, x_disable_stats=True,
+                                    x_save_requirements=False, save_code=False),
+        )
+        self._log(f"[wandb] offline run started, dir={self.output_dir / 'wandb'}")
+
+    def _wandb_log(self, metrics: dict, step: int) -> None:
+        if self._wandb_run is not None:
+            self._wandb_run.log(metrics, step=step, commit=False)
+
+    def _finish_wandb(self) -> None:
+        if self._wandb_run is not None:
+            self._wandb_run.finish()
+            self._wandb_run = None
+            self._log("[wandb] offline run finished")
+
     def fit(self) -> None:
         set_random_seed(self.config.seed + self.rank)
         self._save_config()
@@ -314,48 +349,87 @@ class PretrainTrainer:
 
         steps_per_epoch = max(len(self.dataloader), 1)
         epoch = self.global_step // steps_per_epoch
-        while self.global_step < self.total_steps:
-            self._set_dataloader_epoch(epoch)
+        try:
+            self._init_wandb()
+            while self.global_step < self.total_steps:
+                self._set_dataloader_epoch(epoch)
 
-            self.model.train()
-            for batch in self.dataloader:
-                chunks = batch["chunks"].to(self.device, non_blocking=True)
-                metadata = batch["metadata"].to(self.device)
-                self.optimizer.zero_grad(set_to_none=True)
-                with self._autocast_context():
-                    outputs = self.model(chunks, metadata)
-                    loss = outputs["loss"]
-                self.scaler.scale(loss).backward()
-                self.scaler.unscale_(self.optimizer)
-                self._assert_grad_coverage()
-                clip_grad_norm_(self.model.parameters(), max_norm=self.config.grad_clip_norm)
-                self.scaler.step(self.optimizer)
-                self.scaler.update()
-                self.scheduler.step()
-                self.global_step += 1
+                self.model.train()
+                for batch in self.dataloader:
+                    chunks = batch["chunks"].to(self.device, non_blocking=True)
+                    metadata = batch["metadata"].to(self.device)
+                    self.optimizer.zero_grad(set_to_none=True)
+                    with self._autocast_context():
+                        outputs = self.model(chunks, metadata)
+                        loss = outputs["loss"]
+                    self.scaler.scale(loss).backward()
+                    self.scaler.unscale_(self.optimizer)
+                    self._assert_grad_coverage()
+                    clip_grad_norm_(self.model.parameters(), max_norm=self.config.grad_clip_norm)
+                    self.scaler.step(self.optimizer)
+                    self.scaler.update()
+                    self.scheduler.step()
+                    self.global_step += 1
 
-                if self.global_step % self.config.log_every_steps == 0:
-                    current_lrs = [f"{group['lr']:.2e}" for group in self.optimizer.param_groups]
+                    if self.global_step % self.config.log_every_steps == 0:
+                        current_lrs = [f"{group['lr']:.2e}" for group in self.optimizer.param_groups]
+                        self._log(
+                            f"[epoch {epoch + 1} step {self.global_step}] "
+                            f"loss={loss.item():.4f} lr=[{','.join(current_lrs)}]"
+                        )
+                        if self._wandb_run is not None:
+                            wandb_metrics = {"train/loss": loss.item()}
+                            for group in self.optimizer.param_groups:
+                                wandb_metrics[f"train/lr_{group['name']}"] = group["lr"]
+                            self._wandb_log(wandb_metrics, step=self.global_step)
+
+                    if self.global_step % self.config.save_every_steps == 0:
+                        if self.distributed:
+                            dist.barrier()
+                        path = self.save_checkpoint(epoch)
+                        if path is not None:
+                            self._log(f"saved checkpoint: {path}")
+
+                    if (
+                        self.val_dataloader is not None
+                        and self.config.eval_every_steps > 0
+                        and self.global_step % self.config.eval_every_steps == 0
+                    ):
+                        metrics = self.evaluate()
+                        metric_text = " ".join(f"{k}={v:.4f}" for k, v in metrics.items())
+                        self._log(f"[eval step {self.global_step}] {metric_text}")
+                        self._wandb_log(
+                            {f"val/{k}": v for k, v in metrics.items()},
+                            step=self.global_step,
+                        )
+                        val_loss = metrics["val_loss"]
+                        if self.best_val_loss is None or val_loss < self.best_val_loss:
+                            self.best_val_loss = val_loss
+                            if self.distributed:
+                                dist.barrier()
+                            path = self.save_checkpoint(epoch, tag="best")
+                            if path is not None:
+                                self._log(f"new best val_loss={val_loss:.4f}, checkpoint: {path}")
+
+                    if self.global_step >= self.total_steps:
+                        break
+
+                if self.distributed:
+                    dist.barrier()
+                path = self.save_checkpoint(epoch)
+                if path is not None:
                     self._log(
-                        f"[epoch {epoch + 1} step {self.global_step}] "
-                        f"loss={loss.item():.4f} lr=[{','.join(current_lrs)}]"
+                        f"finished epoch {epoch + 1} (step {self.global_step}/{self.total_steps}), "
+                        f"checkpoint: {path}"
                     )
-
-                if self.global_step % self.config.save_every_steps == 0:
-                    if self.distributed:
-                        dist.barrier()
-                    path = self.save_checkpoint(epoch)
-                    if path is not None:
-                        self._log(f"saved checkpoint: {path}")
-
-                if (
-                    self.val_dataloader is not None
-                    and self.config.eval_every_steps > 0
-                    and self.global_step % self.config.eval_every_steps == 0
-                ):
+                if self.val_dataloader is not None:
                     metrics = self.evaluate()
                     metric_text = " ".join(f"{k}={v:.4f}" for k, v in metrics.items())
-                    self._log(f"[eval step {self.global_step}] {metric_text}")
+                    self._log(f"[eval epoch {epoch + 1}] {metric_text}")
+                    self._wandb_log(
+                        {f"val_epoch/{k}": v for k, v in metrics.items()},
+                        step=self.global_step,
+                    )
                     val_loss = metrics["val_loss"]
                     if self.best_val_loss is None or val_loss < self.best_val_loss:
                         self.best_val_loss = val_loss
@@ -364,28 +438,6 @@ class PretrainTrainer:
                         path = self.save_checkpoint(epoch, tag="best")
                         if path is not None:
                             self._log(f"new best val_loss={val_loss:.4f}, checkpoint: {path}")
-
-                if self.global_step >= self.total_steps:
-                    break
-
-            if self.distributed:
-                dist.barrier()
-            path = self.save_checkpoint(epoch)
-            if path is not None:
-                self._log(
-                    f"finished epoch {epoch + 1} (step {self.global_step}/{self.total_steps}), "
-                    f"checkpoint: {path}"
-                )
-            if self.val_dataloader is not None:
-                metrics = self.evaluate()
-                metric_text = " ".join(f"{k}={v:.4f}" for k, v in metrics.items())
-                self._log(f"[eval epoch {epoch + 1}] {metric_text}")
-                val_loss = metrics["val_loss"]
-                if self.best_val_loss is None or val_loss < self.best_val_loss:
-                    self.best_val_loss = val_loss
-                    if self.distributed:
-                        dist.barrier()
-                    path = self.save_checkpoint(epoch, tag="best")
-                    if path is not None:
-                        self._log(f"new best val_loss={val_loss:.4f}, checkpoint: {path}")
-            epoch += 1
+                epoch += 1
+        finally:
+            self._finish_wandb()
