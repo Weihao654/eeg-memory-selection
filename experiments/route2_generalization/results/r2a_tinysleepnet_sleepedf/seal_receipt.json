@@ -1,0 +1,35 @@
+{
+  "status": "SEALED_R2A_5FOLD_78SUBJECTS",
+  "sealed_at_utc": "2026-11-26T07:16:32.039245+00:00",
+  "n_disjoint_subjects": 78,
+  "n_recordings": 153,
+  "n_epochs": 195469,
+  "results_sha256": "c06d000950533a932f2d8faf966452bca31235e8498c7f8477fa9c275b5a746f",
+  "checkpoints": {
+    "fold0_e24": {
+      "sha256": "15879b50b6348e8d434f503f37a5e5a33068a12b9b4c330795ec88da1f306a11",
+      "epoch": 24,
+      "fold": 0
+    },
+    "fold1_e18": {
+      "sha256": "7d7d2c8311d9f9a0edc199096e472d8f4b719e872bb12834162c31a3a02ea3b3",
+      "epoch": 18,
+      "fold": 1
+    },
+    "fold2_e25": {
+      "sha256": "255f7e32aea4b727e8c2e68778692b5f73a2e93da279c727773f657bdaca2188",
+      "epoch": 25,
+      "fold": 2
+    },
+    "fold3_e13": {
+      "sha256": "a0a1ab68f3147fb01a188f56e23061dd5a1540d62b9c667717c908580379707c",
+      "epoch": 13,
+      "fold": 3
+    },
+    "fold4_e21": {
+      "sha256": "3463c661a28e7b3b25a57b9c7560c85dd2bce72841f0d3b7a9e38349a98a189f",
+      "epoch": 21,
+      "fold": 4
+    }
+  }
+}

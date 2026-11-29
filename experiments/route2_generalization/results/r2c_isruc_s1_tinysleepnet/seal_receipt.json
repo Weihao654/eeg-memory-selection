@@ -1,0 +1,7 @@
+{
+  "status": "SEALED_R2C_ISRUC_S1_TINYSLEEPNET_82PATIENTS",
+  "sealed_at_utc": "2026-11-26T15:02:54.109247+00:00",
+  "n_patients": 82,
+  "n_epochs": 73692,
+  "results_sha256": "15c3a2f6672e29393d9101919f356fc9fd150c320f89e055b2ebbc0f63e888a1"
+}
