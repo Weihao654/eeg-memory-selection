@@ -1,0 +1,104 @@
+{
+  "version": "phase3_locked_v1",
+  "locked_at_utc": "2026-11-29T05:27:27.403938+00:00",
+  "test_calls": 0,
+  "code_hashes": {
+    "dynamics_core_py": "a9bbe71ad69cd8a84183c1fe5ee8bd789a3d7a14aa5867e20b0c46195ae00bea",
+    "dynamics_core_v2_py": "d97b989ca643015931975e5b140d8f2e857d1ba278a972c31907e83b82995391"
+  },
+  "frontend_calibration": {
+    "method": "V1_StaticAlign_Guard50",
+    "beta": 0.2,
+    "rho_scarce": 0.5,
+    "t_start": 20,
+    "train_ref_bytes": 40
+  },
+  "memory_bank": {
+    "policy": "balanced",
+    "M": 32,
+    "K": 16,
+    "tau": 0.1,
+    "q_cls": 6,
+    "q_ent": 2,
+    "causal_lag": 20,
+    "outcome_max_horizon": 4,
+    "ground_truth_labels_in_memory": false
+  },
+  "forecaster": {
+    "class_name": "CausalDynamicsForecasterV2",
+    "n_params": 77592,
+    "window_L": 20,
+    "horizons": [
+      1,
+      2,
+      4
+    ],
+    "tier3_fusion": "confidence_modulated_layerscale_gated_residual",
+    "t3_alpha_init": 0.05
+  },
+  "training_schedule": {
+    "batch_size": 512,
+    "epochs": 20,
+    "lr": 0.002,
+    "main_weight_decay": 0.02,
+    "t3_weight_decay": 0.05,
+    "loss_weights": {
+      "stage": 1.0,
+      "risk": 3.0,
+      "joint": 2.0,
+      "swa": 0.25,
+      "risk_boundary_mult": 3.0
+    },
+    "early_stop": "min_val_unweighted_proper_nll",
+    "phase4_c1_seeds": [
+      20261118,
+      20261119,
+      20261120
+    ]
+  },
+  "scenario_a_policy": {
+    "primary_score": "joint_head_prob",
+    "targets": [
+      "Safe-N3 (y==N3 & no W/N1 in 2min)",
+      "Sustained-N3 (y==N3 & stay N3 in 2min)"
+    ],
+    "matched_recall_levels": [
+      0.5,
+      0.7,
+      0.8
+    ],
+    "budgeted_nightly_configs": [
+      {
+        "B0": 20,
+        "cooldown": 1
+      },
+      {
+        "B0": 40,
+        "cooldown": 1
+      }
+    ],
+    "val_mean_cal70_thresholds": {
+      "sc_tiny": {
+        "safe": 0.634816586971283,
+        "sust": 0.5757824629545212
+      },
+      "sc_cbramod": {
+        "safe": 0.666242927312851,
+        "sust": 0.6761985719203949
+      },
+      "isruc_tiny": {
+        "safe": 0.8899553120136261,
+        "sust": 0.8333225846290588
+      },
+      "isruc_cbramod": {
+        "safe": 0.8802533745765686,
+        "sust": 0.8300739228725433
+      }
+    }
+  },
+  "cpu_1t_total_ms": {
+    "tiny_2ch": 3.672354000300402,
+    "tiny_6ch": 4.438254999840865
+  },
+  "persistent_state_kb": 77.95
+}

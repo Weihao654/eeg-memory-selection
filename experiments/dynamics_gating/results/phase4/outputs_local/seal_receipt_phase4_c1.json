@@ -1,0 +1,7 @@
+{
+  "status": "SEALED_PHASE4_AND_C1",
+  "sealed_at_utc": "2026-11-29T11:08:41.814150+00:00",
+  "elapsed_seconds": 4552.8,
+  "phase4_sha256": "09136dc302497f3b2af4f6213373a5f3880659358d26360d38548cdc5daa10bd",
+  "c1_sha256": "291626774672f266c583c805b21bdc96175b77439c267de9c5afbb4b860630c0"
+}

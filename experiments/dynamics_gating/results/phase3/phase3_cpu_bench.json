@@ -1,0 +1,122 @@
+{
+  "created_at_utc": "2026-11-29T05:27:27.401428+00:00",
+  "test_calls": 0,
+  "platform": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "machine": "AMD64",
+    "python": "3.11.7",
+    "torch": "2.6.0+cu126"
+  },
+  "bench_2ch_100hz": {
+    "in_ch": 2,
+    "fs_raw_hz": 100.0,
+    "backbone_params": 1196741,
+    "forecaster_params": 77592,
+    "total_params": 1274333,
+    "components": {
+      "welch_spec": {
+        "mean_ms": 0.23247900055139326,
+        "p50_ms": 0.21795000066049397,
+        "p95_ms": 0.3219099773559719
+      },
+      "backbone_encode_2b": {
+        "mean_ms": 2.199440999829676,
+        "p50_ms": 2.1428500185720623,
+        "p95_ms": 2.6844950058148243
+      },
+      "v1_and_t2_update": {
+        "mean_ms": 0.08555499909562059,
+        "p50_ms": 0.07959999493323267,
+        "p95_ms": 0.12546999496407804
+      },
+      "t3_bal32_update": {
+        "mean_ms": 0.05402200069511309,
+        "p50_ms": 0.050300004659220576,
+        "p95_ms": 0.08363499218830817
+      },
+      "v2_forecaster_and_gate": {
+        "mean_ms": 1.1008570001285989,
+        "p50_ms": 1.0417000157758594,
+        "p95_ms": 1.4115400044829582
+      }
+    },
+    "total_e2e": {
+      "mean_ms": 3.672354000300402,
+      "p50_ms": 3.628050006227568,
+      "p95_ms": 4.282500011322554
+    },
+    "realtime_speedup": 8169.147091360466
+  },
+  "bench_6ch_200hz": {
+    "in_ch": 6,
+    "fs_raw_hz": 200.0,
+    "backbone_params": 1318341,
+    "forecaster_params": 77592,
+    "total_params": 1395933,
+    "components": {
+      "welch_spec": {
+        "mean_ms": 0.36527149961329997,
+        "p50_ms": 0.34625000262167305,
+        "p95_ms": 0.5037350201746448
+      },
+      "backbone_encode_2b": {
+        "mean_ms": 2.8035384987015277,
+        "p50_ms": 2.7592499973252416,
+        "p95_ms": 3.280309976253193
+      },
+      "v1_and_t2_update": {
+        "mean_ms": 0.08510400206432678,
+        "p50_ms": 0.0813000078778714,
+        "p95_ms": 0.11343499063514172
+      },
+      "t3_bal32_update": {
+        "mean_ms": 0.055020999716361985,
+        "p50_ms": 0.05189998773857951,
+        "p95_ms": 0.08456500363536176
+      },
+      "v2_forecaster_and_gate": {
+        "mean_ms": 1.1293199997453485,
+        "p50_ms": 1.0699499980546534,
+        "p95_ms": 1.500829990254715
+      }
+    },
+    "total_e2e": {
+      "mean_ms": 4.438254999840865,
+      "p50_ms": 4.410999987157993,
+      "p95_ms": 4.935355004272424
+    },
+    "realtime_speedup": 6759.413328228247
+  },
+  "persistent_state": {
+    "v1_train_refs_mu_pi_bytes": 40,
+    "v1_running_accum_bytes": 88,
+    "l20_ring_buffer_bytes": 21920,
+    "t2_ultradian_state_bytes": 128,
+    "t3_bal32_keys_values_bytes": 36608,
+    "t3_delay_20epoch_buffer_bytes": 21040,
+    "total_bytes": 79824,
+    "total_kb": 77.95
+  },
+  "integrity": {
+    "paper1_sha256_verified": true,
+    "paper1_hashes": {
+      "r2a_tinysleepnet_sleepedf": "c06d000950533a932f2d8faf966452bca31235e8498c7f8477fa9c275b5a746f",
+      "r2b_cbramod_pretrained_sleepedf": "86374d0202bb964f982fe728984997ef2ce7004fd1aacbbfc44da0ff02f72521",
+      "r2c_isruc_s1_cbramod": "9df362ca2950f0019614f09a6ab5a70e28b0165e46330ed3996808952495c974",
+      "r2c_isruc_s1_tinysleepnet": "15c3a2f6672e29393d9101919f356fc9fd150c320f89e055b2ebbc0f63e888a1",
+      "r2e_tta_and_cpu_bench": "c893f110804c1d3fdfff019cb18a0ab4029aed871e4655fca7d8982737928af3",
+      "r2f_ablations_and_subgroups": "d4871c3d9d63ccd7ee9da3ba69835a850b16bd58e365b6d3127eecbef3bdb134"
+    },
+    "prior_test_calls": {
+      "cache_manifest.json": 0,
+      "scenario_a_results.json": 0,
+      "isruc_channel_gap_results.json": 0,
+      "adaptive_beta_results.json": 0,
+      "cbramod_tr_cache_manifest.json": 0,
+      "phase2a_3tier_results.json": 0,
+      "phase2b_unfrozen_tiny_pilot.json": 0,
+      "phase3_ablation_and_policy_results.json": 0
+    }
+  },
+  "elapsed_seconds": 2.2
+}

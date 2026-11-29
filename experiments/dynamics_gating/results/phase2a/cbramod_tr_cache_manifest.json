@@ -1,0 +1,28 @@
+{
+  "created_at_utc": "2026-11-29T03:43:54.091387+00:00",
+  "test_calls": 0,
+  "sleepedf_st_touched": false,
+  "caches": {
+    "sc_cbramod_tr_f0": {
+      "path": "D:\\EEG\\code\\paper2_dynamics\\results\\phase2a\\caches\\sc_cbramod_tr_f0.npz",
+      "n_train_subs": 56,
+      "n_train_epochs": 137800
+    },
+    "sc_cbramod_tr_f1": {
+      "path": "D:\\EEG\\code\\paper2_dynamics\\results\\phase2a\\caches\\sc_cbramod_tr_f1.npz",
+      "n_train_subs": 56,
+      "n_train_epochs": 137204
+    },
+    "isruc_cbramod_tr_f0": {
+      "path": "D:\\EEG\\code\\paper2_dynamics\\results\\phase2a\\caches\\isruc_cbramod_tr_f0.npz",
+      "n_train_subs": 57,
+      "n_train_epochs": 51214
+    },
+    "isruc_cbramod_tr_f1": {
+      "path": "D:\\EEG\\code\\paper2_dynamics\\results\\phase2a\\caches\\isruc_cbramod_tr_f1.npz",
+      "n_train_subs": 57,
+      "n_train_epochs": 51085
+    }
+  },
+  "elapsed_seconds": 197.2
+}

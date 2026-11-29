@@ -1,0 +1,160 @@
+{
+  "created_at_utc": "2026-11-29T03:22:06.652589+00:00",
+  "test_calls": 0,
+  "sleepedf_st_touched": false,
+  "folds": [
+    0,
+    1
+  ],
+  "caches": {
+    "sc_tiny_f0": {
+      "path": "D:\\EEG\\code\\paper2_dynamics\\results\\phase1a\\caches\\sc_tiny_f0.npz",
+      "n_train_subs": 56,
+      "n_val_subs": 6,
+      "val_subs": [
+        "SC02",
+        "SC10",
+        "SC12",
+        "SC16",
+        "SC66",
+        "SC67"
+      ],
+      "n_val_recs": 12,
+      "n_val_epochs": 15415,
+      "n_low5_val_recs": 6,
+      "low5_val_recs": [
+        [
+          "SC4101",
+          0.54
+        ],
+        [
+          "SC4102",
+          2.29
+        ],
+        [
+          "SC4661",
+          1.97
+        ],
+        [
+          "SC4662",
+          3.91
+        ],
+        [
+          "SC4671",
+          0.86
+        ],
+        [
+          "SC4672",
+          2.84
+        ]
+      ]
+    },
+    "sc_cbramod_f0": {
+      "path": "D:\\EEG\\code\\paper2_dynamics\\results\\phase1a\\caches\\sc_cbramod_f0.npz",
+      "n_val_subs": 6,
+      "n_val_recs": 12,
+      "n_val_epochs": 15415
+    },
+    "sc_tiny_f1": {
+      "path": "D:\\EEG\\code\\paper2_dynamics\\results\\phase1a\\caches\\sc_tiny_f1.npz",
+      "n_train_subs": 56,
+      "n_val_subs": 6,
+      "val_subs": [
+        "SC11",
+        "SC28",
+        "SC33",
+        "SC36",
+        "SC51",
+        "SC74"
+      ],
+      "n_val_recs": 11,
+      "n_val_epochs": 13265,
+      "n_low5_val_recs": 6,
+      "low5_val_recs": [
+        [
+          "SC4331",
+          0.0
+        ],
+        [
+          "SC4332",
+          0.0
+        ],
+        [
+          "SC4511",
+          0.28
+        ],
+        [
+          "SC4512",
+          0.21
+        ],
+        [
+          "SC4741",
+          0.0
+        ],
+        [
+          "SC4742",
+          0.0
+        ]
+      ]
+    },
+    "sc_cbramod_f1": {
+      "path": "D:\\EEG\\code\\paper2_dynamics\\results\\phase1a\\caches\\sc_cbramod_f1.npz",
+      "n_val_subs": 6,
+      "n_val_recs": 11,
+      "n_val_epochs": 13265
+    },
+    "isruc_tiny_f0": {
+      "path": "D:\\EEG\\code\\paper2_dynamics\\results\\phase1a\\caches\\isruc_tiny_f0.npz",
+      "n_train_subs": 57,
+      "n_val_subs": 8,
+      "val_subs": [
+        "I031",
+        "I044",
+        "I059",
+        "I068",
+        "I075",
+        "I083",
+        "I091",
+        "I094"
+      ],
+      "n_val_recs": 8,
+      "n_val_epochs": 7364,
+      "n_low5_val_recs": 0,
+      "low5_val_recs": []
+    },
+    "isruc_cbramod_f0": {
+      "path": "D:\\EEG\\code\\paper2_dynamics\\results\\phase1a\\caches\\isruc_cbramod_f0.npz",
+      "n_val_subs": 8,
+      "n_val_recs": 8,
+      "n_val_epochs": 7364
+    },
+    "isruc_tiny_f1": {
+      "path": "D:\\EEG\\code\\paper2_dynamics\\results\\phase1a\\caches\\isruc_tiny_f1.npz",
+      "n_train_subs": 57,
+      "n_val_subs": 8,
+      "val_subs": [
+        "I017",
+        "I054",
+        "I062",
+        "I064",
+        "I067",
+        "I070",
+        "I085",
+        "I088"
+      ],
+      "n_val_recs": 8,
+      "n_val_epochs": 7067,
+      "n_low5_val_recs": 0,
+      "low5_val_recs": []
+    },
+    "isruc_cbramod_f1": {
+      "path": "D:\\EEG\\code\\paper2_dynamics\\results\\phase1a\\caches\\isruc_cbramod_f1.npz",
+      "n_val_subs": 8,
+      "n_val_recs": 8,
+      "n_val_epochs": 7067
+    }
+  },
+  "elapsed_seconds": 364.8,
+  "isruc_total_unique_val_subs": 16,
+  "sc_total_unique_val_subs": 12
+}

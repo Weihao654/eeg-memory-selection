@@ -1,0 +1,94 @@
+{
+  "created_at_utc": "2026-11-29T11:09:28.326853+00:00",
+  "torch_version": "2.6.0+cu126",
+  "num_threads": 1,
+  "cpu_bench_4arch": {
+    "CausalGRU": {
+      "n_params": 77592,
+      "mean_ms": 0.9805347000000001,
+      "p50_ms": 0.91215,
+      "p95_ms": 1.325845,
+      "p99_ms": 1.7364779999999997,
+      "rt_speedup_30s": 30595.551590372066
+    },
+    "CausalTCN": {
+      "n_params": 108504,
+      "mean_ms": 1.1102673,
+      "p50_ms": 1.0335,
+      "p95_ms": 1.5022199999999997,
+      "p99_ms": 1.9889459999999999,
+      "rt_speedup_30s": 27020.520193650664
+    },
+    "CausalTransformer": {
+      "n_params": 101848,
+      "mean_ms": 0.6853355,
+      "p50_ms": 0.63245,
+      "p95_ms": 0.9904599999999999,
+      "p99_ms": 1.2755709999999998,
+      "rt_speedup_30s": 43774.18067501246
+    },
+    "CausalSSM": {
+      "n_params": 75608,
+      "mean_ms": 0.9782427000000001,
+      "p50_ms": 0.90685,
+      "p95_ms": 1.3286049999999998,
+      "p99_ms": 1.6411609999999999,
+      "rt_speedup_30s": 30667.23625946812
+    }
+  },
+  "sha256_audit": {
+    "all_ok": true,
+    "checks": {
+      "paper1/r2a_tinysleepnet_sleepedf": {
+        "receipt": "D:\\EEG\\code\\route2_generalization\\results\\r2a_tinysleepnet_sleepedf\\seal_receipt.json",
+        "expected_sha256": "c06d000950533a932f2d8faf966452bca31235e8498c7f8477fa9c275b5a746f",
+        "matched_file": "results.json",
+        "ok": true
+      },
+      "paper1/r2b_cbramod_pretrained_sleepedf": {
+        "receipt": "D:\\EEG\\code\\route2_generalization\\results\\r2b_cbramod_pretrained_sleepedf\\seal_receipt.json",
+        "expected_sha256": "86374d0202bb964f982fe728984997ef2ce7004fd1aacbbfc44da0ff02f72521",
+        "matched_file": "results.json",
+        "ok": true
+      },
+      "paper1/r2c_isruc_s1_cbramod": {
+        "receipt": "D:\\EEG\\code\\route2_generalization\\results\\r2c_isruc_s1_cbramod\\seal_receipt.json",
+        "expected_sha256": "9df362ca2950f0019614f09a6ab5a70e28b0165e46330ed3996808952495c974",
+        "matched_file": "results.json",
+        "ok": true
+      },
+      "paper1/r2c_isruc_s1_tinysleepnet": {
+        "receipt": "D:\\EEG\\code\\route2_generalization\\results\\r2c_isruc_s1_tinysleepnet\\seal_receipt.json",
+        "expected_sha256": "15c3a2f6672e29393d9101919f356fc9fd150c320f89e055b2ebbc0f63e888a1",
+        "matched_file": "results.json",
+        "ok": true
+      },
+      "paper1/r2e_tta_and_cpu_bench": {
+        "receipt": "D:\\EEG\\code\\route2_generalization\\results\\r2e_tta_and_cpu_bench\\seal_receipt.json",
+        "expected_sha256": "c893f110804c1d3fdfff019cb18a0ab4029aed871e4655fca7d8982737928af3",
+        "matched_file": "results.json",
+        "ok": true
+      },
+      "paper1/r2f_ablations_and_subgroups": {
+        "receipt": "D:\\EEG\\code\\route2_generalization\\results\\r2f_ablations_and_subgroups\\seal_receipt.json",
+        "expected_sha256": "d4871c3d9d63ccd7ee9da3ba69835a850b16bd58e365b6d3127eecbef3bdb134",
+        "matched_file": "results.json",
+        "ok": true
+      },
+      "paper2/phase4_sealed": {
+        "ok": true,
+        "sha256": "09136dc302497f3b2af4f6213373a5f3880659358d26360d38548cdc5daa10bd"
+      },
+      "paper2/c1_multiseed_arch": {
+        "ok": true,
+        "sha256": "291626774672f266c583c805b21bdc96175b77439c267de9c5afbb4b860630c0"
+      },
+      "paper2/c2_mgh994": {
+        "ok": true,
+        "sha256": "e883a4d650e4ec9c6cbd3d33dc036ad41668cb91e216123f3dfac5fe3f95e903",
+        "n_records": 994,
+        "n_epochs": 887621
+      }
+    }
+  }
+}
