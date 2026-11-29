@@ -27,3 +27,16 @@ data/*
 *.partial
 checkpoints/
 cache/
+*.tar
+*.tar.gz
+*.gz
+*.zip
+*.p[0-9]
+*.wandb
+wandb/
+assets/
+caches/
+colab_bundle/
+prepped/
+*_ckpts/
+.ipynb_checkpoints/

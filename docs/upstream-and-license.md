@@ -19,4 +19,16 @@ The project-owned portions above were authored in the existing local research pr
 
 ## Source versus modifications
 
-The upstream eeg_fm package and model configuration are byte-for-byte copied from the identified commit. Local changes are isolated to the experiment runner and external-data path adaptation; the official source package is not patched. No changes were made to the original repository, its remote, environments, caches, run directories, or active training processes during this organization.
+### v0.1 Baseline (`v0.1-early-baseline`, commit `295e1d4`)
+In the initial baseline tag, `src/eeg_fm` and `configs/neurduo_small.json` matched the upstream commit byte-for-byte (`docs/upstream-manifest.sha256` records those original SHA-256 digests).
+
+### M1/M2 Memory Extensions (`src/eeg_fm/`)
+To support M1/M2 external memory selection and whole-night memory experiments without touching the original `neurduo_reproduction/source` main branch, the following changes were synced from the `m1_memory_development` worktree:
+- **Locally extended upstream files**: `src/eeg_fm/config.py`, `src/eeg_fm/model.py`, `src/eeg_fm/streaming.py`, `src/eeg_fm/trainer.py`, `src/eeg_fm/modules/memory_context.py`, `src/eeg_fm/finetune/net_eegfm.py`, `src/eeg_fm/finetune/net_seq.py`.
+- **Project-authored new modules**: `src/eeg_fm/modules/memory_manager.py`, `src/eeg_fm/modules/four_plus_four.py`, `src/eeg_fm/finetune/forecast_auxiliary.py`.
+
+### Route 2, Dynamics Gating, and Third-Party Attributions
+- **Adapted CBraMod architecture**: `experiments/dynamics_gating/phase4/cbramod/` contains CBraMod model definitions adapted from CBraMod (https://github.com/wjq-learning/CBraMod), MIT License, Copyright (c) 2025 Jiquan Wang (see `LICENSE-THIRD-PARTY`).
+- **CausalTinySleepNet reimplementation & project-owned research pipelines**: `experiments/m1_m2_neurduo/`, `experiments/route2_generalization/`, `experiments/dynamics_gating/`, and `paper_unified/` contain project-authored experiment scripts, causal sleep-staging backbones (`CausalTinySleepNet` reimplementation and causal `CBraMod` wrapper), causal dynamics forecasters, sealed evaluation receipts, and table/figure generators.
+
+No changes were made to the original upstream or local research source directories during repository organization.

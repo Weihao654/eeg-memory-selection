@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "eeg-memory-selection"
-version = "0.1.0"
-description = "Isolated EEG memory-selection research code and Sleep-EDF Small baseline"
+version = "0.2.0"
+description = "Unified causal online calibration, memory-efficient adaptation, and sleep-dynamics forecasting for EEG"
 requires-python = ">=3.10"
 dependencies = [
   "torch==2.4.1",
@@ -18,6 +18,13 @@ dependencies = [
 upstream-gpu = [
   "causal-conv1d==1.4.0",
   "mamba-ssm==2.2.2",
+]
+plotting = ["matplotlib>=3.8"]
+research = [
+  "mne>=1.6",
+  "tqdm>=4.66",
+  "transformers>=4.44",
+  "matplotlib>=3.8",
 ]
 test = ["pytest>=8"]
 
