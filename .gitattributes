@@ -1,0 +1,2 @@
+# Preserve exact bytes for JSON artifacts (prevents LF/CRLF mutation of SHA-256 sealed receipts)
+*.json -text

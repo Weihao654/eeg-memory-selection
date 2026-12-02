@@ -1,0 +1,468 @@
+{
+  "created_at_utc": "2026-12-01T15:55:04.387926+00:00",
+  "test_calls": 0,
+  "n_records": 994,
+  "n_epochs_total": 887621,
+  "n_epochs_v4m": 751382,
+  "subgroup_counts": {
+    "full_staging": {
+      "n_nights_total": 994,
+      "median_frag_per_h": 15.56,
+      "low_se_lt70_nights": 143,
+      "low_n3_lt5_nights": 247,
+      "high_frag_ge_med_nights": 497
+    },
+    "valid_h4_micro": {
+      "n_nights_total": 994,
+      "median_frag_per_h": 17.31,
+      "low_se_lt70_nights": 7,
+      "low_n3_lt5_nights": 218,
+      "high_frag_ge_med_nights": 497
+    },
+    "subgroups": {
+      "low_se_lt70": {
+        "n_nights_full": 143,
+        "n_epochs_full": 124750,
+        "n_non_n3_epochs_full": 115957,
+        "n_nights_h4m": 7,
+        "n_epochs_h4m": 2427,
+        "n_safe_n3_h4m": 124,
+        "n_sust_n3_h4m": 119
+      },
+      "low_n3_lt5": {
+        "n_nights_full": 247,
+        "n_epochs_full": 218773,
+        "n_non_n3_epochs_full": 214817,
+        "n_nights_h4m": 218,
+        "n_epochs_h4m": 157473,
+        "n_safe_n3_h4m": 2509,
+        "n_sust_n3_h4m": 974
+      },
+      "high_frag_ge_med": {
+        "n_nights_full": 497,
+        "n_epochs_full": 444684,
+        "n_non_n3_epochs_full": 397777,
+        "n_nights_h4m": 497,
+        "n_epochs_h4m": 358522,
+        "n_safe_n3_h4m": 40872,
+        "n_sust_n3_h4m": 29131
+      }
+    }
+  },
+  "backbones": {
+    "isruc_tiny": {
+      "table1_low_n3_lt5_fp": {
+        "Probe2B": {
+          "n3_fp_count": 19808,
+          "n3_fp_pct_non_n3": 9.221,
+          "n_low5_nights": 247,
+          "n_low5_epochs": 218773
+        },
+        "FixedCLC": {
+          "n3_fp_count": 21907,
+          "n3_fp_pct_non_n3": 10.198,
+          "n_low5_nights": 247,
+          "n_low5_epochs": 218773
+        },
+        "V1_StaticAlign_Guard50": {
+          "n3_fp_count": 19892,
+          "n3_fp_pct_non_n3": 9.26,
+          "n_low5_nights": 247,
+          "n_low5_epochs": 218773
+        }
+      },
+      "subgroups_r70": {
+        "low_se_lt70": {
+          "n_nights": 7,
+          "n_epochs": 2427,
+          "n_safe_n3": 124,
+          "B2_ConfSweep": {
+            "safe_macro_acr": 0.19672131147540983,
+            "safe_micro_acr": 0.040983606557377046,
+            "sust_leave_n3": 0.3225806451612903,
+            "sust_micro_acr": 0.04032258064516129
+          },
+          "B4_ScalarLR": {
+            "safe_macro_acr": 0.18803418803418803,
+            "safe_micro_acr": 0.042735042735042736,
+            "sust_leave_n3": 0.3333333333333333,
+            "sust_micro_acr": 0.047619047619047616
+          },
+          "T3_Bal32_Gated_joint": {
+            "safe_macro_acr": 0.21311475409836064,
+            "safe_micro_acr": 0.07377049180327869,
+            "sust_leave_n3": 0.3225806451612903,
+            "sust_micro_acr": 0.07258064516129033
+          }
+        },
+        "low_n3_lt5": {
+          "n_nights": 218,
+          "n_epochs": 157473,
+          "n_safe_n3": 2509,
+          "B2_ConfSweep": {
+            "safe_macro_acr": 0.08039792914424931,
+            "safe_micro_acr": 0.10374581260785708,
+            "sust_leave_n3": 0.8872434017595308,
+            "sust_micro_acr": 0.09809384164222874
+          },
+          "B4_ScalarLR": {
+            "safe_macro_acr": 0.07689210950080515,
+            "safe_micro_acr": 0.10487117552334943,
+            "sust_leave_n3": 0.8930296756383713,
+            "sust_micro_acr": 0.09937888198757763
+          },
+          "T3_Bal32_Gated_joint": {
+            "safe_macro_acr": 0.07411273486430063,
+            "safe_micro_acr": 0.10286581894097552,
+            "sust_leave_n3": 0.8886506575185821,
+            "sust_micro_acr": 0.09491137793024586
+          }
+        },
+        "high_frag_ge_med": {
+          "n_nights": 497,
+          "n_epochs": 358522,
+          "n_safe_n3": 40872,
+          "B2_ConfSweep": {
+            "safe_macro_acr": 0.06891298734830881,
+            "safe_micro_acr": 0.08035114898011878,
+            "sust_leave_n3": 0.3576819241624739,
+            "sust_micro_acr": 0.07381273775923426
+          },
+          "B4_ScalarLR": {
+            "safe_macro_acr": 0.06656924401764046,
+            "safe_micro_acr": 0.08084340179014117,
+            "sust_leave_n3": 0.36484200350432,
+            "sust_micro_acr": 0.07410428372907982
+          },
+          "T3_Bal32_Gated_joint": {
+            "safe_macro_acr": 0.06482213438735178,
+            "safe_micro_acr": 0.07729185260742064,
+            "sust_leave_n3": 0.35902748156724146,
+            "sust_micro_acr": 0.07098897081226006
+          }
+        }
+      },
+      "budgeted_nightly_B40_cd1": {
+        "B2_naive_p050": {
+          "threshold_applied": 0.5,
+          "budget": 40,
+          "cooldown": 1,
+          "n_recs": 994,
+          "triggers_total": 36657,
+          "triggers_per_night": 36.87826961770624,
+          "safe_hits_per_night": 20.830985915492956,
+          "sust_hits_per_night": 16.536217303822937,
+          "macro_acr": 0.05794254849005647,
+          "micro_acr": 0.11610333633412445,
+          "leave_n3_rate": 0.5265842813105274,
+          "non_n3_fp": 0.4093897482063453,
+          "n_low5_recs": 218,
+          "low5_false_triggers_per_night": 29.477064220183486,
+          "low5_arousals_per_night": 2.4724770642201834,
+          "low5_micro_arousals_per_night": 4.444954128440367
+        },
+        "B2_cal70": {
+          "threshold_applied": 0.9568998575210571,
+          "budget": 40,
+          "cooldown": 1,
+          "n_recs": 994,
+          "triggers_total": 31258,
+          "triggers_per_night": 31.446680080482896,
+          "safe_hits_per_night": 23.383299798792756,
+          "sust_hits_per_night": 19.42655935613682,
+          "macro_acr": 0.047027960842024444,
+          "micro_acr": 0.08346663254206924,
+          "leave_n3_rate": 0.3629470855461002,
+          "non_n3_fp": 0.22519035127007486,
+          "n_low5_recs": 218,
+          "low5_false_triggers_per_night": 17.26605504587156,
+          "low5_arousals_per_night": 1.311926605504587,
+          "low5_micro_arousals_per_night": 1.889908256880734
+        },
+        "B4_ScalarLR_cal70": {
+          "threshold_applied": 0.8679233122336916,
+          "budget": 40,
+          "cooldown": 1,
+          "n_recs": 994,
+          "triggers_total": 30192,
+          "triggers_per_night": 30.37424547283702,
+          "safe_hits_per_night": 23.07344064386318,
+          "sust_hits_per_night": 19.260563380281692,
+          "macro_acr": 0.046104928457869634,
+          "micro_acr": 0.08065050344462109,
+          "leave_n3_rate": 0.34780736618971914,
+          "non_n3_fp": 0.20823396926338103,
+          "n_low5_recs": 218,
+          "low5_false_triggers_per_night": 15.23394495412844,
+          "low5_arousals_per_night": 1.1743119266055047,
+          "low5_micro_arousals_per_night": 1.6055045871559632
+        },
+        "T3_Bal32_Safe_cal70": {
+          "threshold_applied": 0.8866037368774414,
+          "budget": 40,
+          "cooldown": 1,
+          "n_recs": 994,
+          "triggers_total": 30384,
+          "triggers_per_night": 30.567404426559357,
+          "safe_hits_per_night": 22.949698189134807,
+          "sust_hits_per_night": 19.295774647887324,
+          "macro_acr": 0.0434768299104792,
+          "micro_acr": 0.07885729331226962,
+          "leave_n3_rate": 0.34899947340705634,
+          "non_n3_fp": 0.21866771985255398,
+          "n_low5_recs": 218,
+          "low5_false_triggers_per_night": 15.931192660550458,
+          "low5_arousals_per_night": 1.1238532110091743,
+          "low5_micro_arousals_per_night": 1.6009174311926606
+        },
+        "T3_Bal32_Sust_cal70": {
+          "threshold_applied": 0.8154684543609619,
+          "budget": 40,
+          "cooldown": 1,
+          "n_recs": 994,
+          "triggers_total": 29262,
+          "triggers_per_night": 29.438631790744466,
+          "safe_hits_per_night": 22.498993963782695,
+          "sust_hits_per_night": 19.085513078470825,
+          "macro_acr": 0.0418973412617046,
+          "micro_acr": 0.0760713553413984,
+          "leave_n3_rate": 0.33206889481238466,
+          "non_n3_fp": 0.20593260884423484,
+          "n_low5_recs": 218,
+          "low5_false_triggers_per_night": 14.720183486238533,
+          "low5_arousals_per_night": 1.036697247706422,
+          "low5_micro_arousals_per_night": 1.4770642201834863
+        }
+      },
+      "isruc_thresholds_applied": {
+        "b2_cal70_safe": 0.9568998575210571,
+        "b2_cal70_sust": 0.9699444055557251,
+        "b4_cal70_safe": 0.8679233122336916,
+        "b4_cal70_sust": 0.7858400827257919,
+        "T1_LocalSeq": {
+          "thr_safe": 0.9014287471771241,
+          "thr_sust": 0.8437381863594056
+        },
+        "T2_PlusUltradian": {
+          "thr_safe": 0.8994902729988098,
+          "thr_sust": 0.8337367534637451
+        },
+        "T3_FIFO32_Gated": {
+          "thr_safe": 0.886914873123169,
+          "thr_sust": 0.8186706066131592
+        },
+        "T3_Bal32_Gated": {
+          "thr_safe": 0.8866037368774414,
+          "thr_sust": 0.8154684543609619
+        }
+      }
+    },
+    "isruc_cbramod": {
+      "table1_low_n3_lt5_fp": {
+        "Probe2B": {
+          "n3_fp_count": 22389,
+          "n3_fp_pct_non_n3": 10.422,
+          "n_low5_nights": 247,
+          "n_low5_epochs": 218773
+        },
+        "FixedCLC": {
+          "n3_fp_count": 24388,
+          "n3_fp_pct_non_n3": 11.353,
+          "n_low5_nights": 247,
+          "n_low5_epochs": 218773
+        },
+        "V1_StaticAlign_Guard50": {
+          "n3_fp_count": 22619,
+          "n3_fp_pct_non_n3": 10.529,
+          "n_low5_nights": 247,
+          "n_low5_epochs": 218773
+        }
+      },
+      "subgroups_r70": {
+        "low_se_lt70": {
+          "n_nights": 7,
+          "n_epochs": 2427,
+          "n_safe_n3": 124,
+          "B2_ConfSweep": {
+            "safe_macro_acr": 0.0,
+            "safe_micro_acr": 0.0,
+            "sust_leave_n3": 0.045454545454545456,
+            "sust_micro_acr": 0.0
+          },
+          "B4_ScalarLR": {
+            "safe_macro_acr": 0.043478260869565216,
+            "safe_micro_acr": 0.021739130434782608,
+            "sust_leave_n3": 0.08695652173913043,
+            "sust_micro_acr": 0.021739130434782608
+          },
+          "T3_Bal32_Gated_joint": {
+            "safe_macro_acr": 0.20869565217391303,
+            "safe_micro_acr": 0.06956521739130435,
+            "sust_leave_n3": 0.29411764705882354,
+            "sust_micro_acr": 0.07563025210084033
+          }
+        },
+        "low_n3_lt5": {
+          "n_nights": 218,
+          "n_epochs": 157473,
+          "n_safe_n3": 2509,
+          "B2_ConfSweep": {
+            "safe_macro_acr": 0.07804543674108891,
+            "safe_micro_acr": 0.0963572267920094,
+            "sust_leave_n3": 0.9056764312629147,
+            "sust_micro_acr": 0.08690895830801021
+          },
+          "B4_ScalarLR": {
+            "safe_macro_acr": 0.07797462817147857,
+            "safe_micro_acr": 0.09984689413823272,
+            "sust_leave_n3": 0.8974392646093237,
+            "sust_micro_acr": 0.08785292186474064
+          },
+          "T3_Bal32_Gated_joint": {
+            "safe_macro_acr": 0.07068418667874943,
+            "safe_micro_acr": 0.09322609877661985,
+            "sust_leave_n3": 0.8744886270659467,
+            "sust_micro_acr": 0.08541973490427099
+          }
+        },
+        "high_frag_ge_med": {
+          "n_nights": 497,
+          "n_epochs": 358522,
+          "n_safe_n3": 40872,
+          "B2_ConfSweep": {
+            "safe_macro_acr": 0.06703268641470889,
+            "safe_micro_acr": 0.0839632277834525,
+            "sust_leave_n3": 0.37793830303748,
+            "sust_micro_acr": 0.07910474273195571
+          },
+          "B4_ScalarLR": {
+            "safe_macro_acr": 0.06464418097216015,
+            "safe_micro_acr": 0.0824417045663661,
+            "sust_leave_n3": 0.3580194020258898,
+            "sust_micro_acr": 0.0759249625118585
+          },
+          "T3_Bal32_Gated_joint": {
+            "safe_macro_acr": 0.06147849462365591,
+            "safe_micro_acr": 0.07564516129032257,
+            "sust_leave_n3": 0.32170102256127253,
+            "sust_micro_acr": 0.06820321376399935
+          }
+        }
+      },
+      "budgeted_nightly_B40_cd1": {
+        "B2_naive_p050": {
+          "threshold_applied": 0.5,
+          "budget": 40,
+          "cooldown": 1,
+          "n_recs": 994,
+          "triggers_total": 37626,
+          "triggers_per_night": 37.85311871227364,
+          "safe_hits_per_night": 19.56841046277666,
+          "sust_hits_per_night": 15.451710261569417,
+          "macro_acr": 0.06359963854781268,
+          "micro_acr": 0.1286078775314942,
+          "leave_n3_rate": 0.5672407377877,
+          "non_n3_fp": 0.4588582363259448,
+          "n_low5_recs": 218,
+          "low5_false_triggers_per_night": 31.610091743119266,
+          "low5_arousals_per_night": 2.8944954128440368,
+          "low5_micro_arousals_per_night": 5.243119266055046
+        },
+        "B2_cal70": {
+          "threshold_applied": 0.9661138892173767,
+          "budget": 40,
+          "cooldown": 1,
+          "n_recs": 994,
+          "triggers_total": 31689,
+          "triggers_per_night": 31.880281690140844,
+          "safe_hits_per_night": 23.25754527162978,
+          "sust_hits_per_night": 19.19517102615694,
+          "macro_acr": 0.04765060431064407,
+          "micro_acr": 0.08400391302975796,
+          "leave_n3_rate": 0.3786171857742434,
+          "non_n3_fp": 0.23935750575909623,
+          "n_low5_recs": 218,
+          "low5_false_triggers_per_night": 17.834862385321102,
+          "low5_arousals_per_night": 1.3990825688073394,
+          "low5_micro_arousals_per_night": 1.761467889908257
+        },
+        "B4_ScalarLR_cal70": {
+          "threshold_applied": 0.8191833534843577,
+          "budget": 40,
+          "cooldown": 1,
+          "n_recs": 994,
+          "triggers_total": 32154,
+          "triggers_per_night": 32.34808853118712,
+          "safe_hits_per_night": 23.844064386317907,
+          "sust_hits_per_night": 19.616700201207244,
+          "macro_acr": 0.046121788890962245,
+          "micro_acr": 0.08263357591590471,
+          "leave_n3_rate": 0.374385768489146,
+          "non_n3_fp": 0.2319462586303415,
+          "n_low5_recs": 218,
+          "low5_false_triggers_per_night": 18.26605504587156,
+          "low5_arousals_per_night": 1.3669724770642202,
+          "low5_micro_arousals_per_night": 1.8623853211009174
+        },
+        "T3_Bal32_Safe_cal70": {
+          "threshold_applied": 0.8602810859680176,
+          "budget": 40,
+          "cooldown": 1,
+          "n_recs": 994,
+          "triggers_total": 30841,
+          "triggers_per_night": 31.027162977867203,
+          "safe_hits_per_night": 23.763581488933603,
+          "sust_hits_per_night": 19.98189134808853,
+          "macro_acr": 0.043675626600953275,
+          "micro_acr": 0.07593787490677993,
+          "leave_n3_rate": 0.3365649622256088,
+          "non_n3_fp": 0.2024253428877144,
+          "n_low5_recs": 218,
+          "low5_false_triggers_per_night": 15.940366972477063,
+          "low5_arousals_per_night": 1.1376146788990826,
+          "low5_micro_arousals_per_night": 1.4311926605504588
+        },
+        "T3_Bal32_Sust_cal70": {
+          "threshold_applied": 0.7964301705360413,
+          "budget": 40,
+          "cooldown": 1,
+          "n_recs": 994,
+          "triggers_total": 29957,
+          "triggers_per_night": 30.137826961770624,
+          "safe_hits_per_night": 23.472837022132797,
+          "sust_hits_per_night": 19.898390342052313,
+          "macro_acr": 0.04219381112928531,
+          "micro_acr": 0.07250392228861367,
+          "leave_n3_rate": 0.3213939980638916,
+          "non_n3_fp": 0.1898053877224021,
+          "n_low5_recs": 218,
+          "low5_false_triggers_per_night": 14.619266055045872,
+          "low5_arousals_per_night": 1.0275229357798166,
+          "low5_micro_arousals_per_night": 1.2798165137614679
+        }
+      },
+      "isruc_thresholds_applied": {
+        "b2_cal70_safe": 0.9661138892173767,
+        "b2_cal70_sust": 0.9730233550071716,
+        "b4_cal70_safe": 0.8191833534843577,
+        "b4_cal70_sust": 0.7376941141994929,
+        "T1_LocalSeq": {
+          "thr_safe": 0.863372528553009,
+          "thr_sust": 0.8074326992034913
+        },
+        "T2_PlusUltradian": {
+          "thr_safe": 0.869652783870697,
+          "thr_sust": 0.8020000457763672
+        },
+        "T3_FIFO32_Gated": {
+          "thr_safe": 0.863868772983551,
+          "thr_sust": 0.8016826868057251
+        },
+        "T3_Bal32_Gated": {
+          "thr_safe": 0.8602810859680176,
+          "thr_sust": 0.7964301705360413
+        }
+      }
+    }
+  }
+}

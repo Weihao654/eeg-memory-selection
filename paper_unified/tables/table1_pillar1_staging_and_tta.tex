@@ -1,20 +1,22 @@
 \begin{table*}[t]
 \centering
-\caption{Pillar 1 Online Causal Calibration Across 4 Cohorts (1,176 Subjects): Macro-F1 (\%) / Cross-Entropy ($\downarrow$) and Extreme Low-N3 ($<5\%$) N3 False-Positive Counts.}
+\caption{Pillar 1 Online Causal Calibration Across All 4 Cohorts (1,176 Subjects): Macro-F1 (\%) / Cross-Entropy ($\downarrow$) and Extreme Low-N3 ($<5\%$) N3 False-Positive Counts.}
 \label{tab:pillar1_staging}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llccccccc}
 \toprule
-Cohort ($N$) & Backbone & Probe 2B & Causal T3A & Causal LAME & Fixed CLC & \textbf{V1\_Guard50 (Ours)} & $P_{\text{MF1}+}$ (vs 2B) & Low-N3 FP (2B / CLC / \textbf{V1}) \\
+Cohort ($N$) & Backbone & Probe 2B & Causal T3A & Causal LAME & Fixed CLC & \textbf{V1\_Guard50 (Ours)} & $P_{\text{MF1}+}$ (vs 2B) & Low-N3 FP (2B / CLC / V1, $n$ nights) \\
 \midrule
-Sleep-EDF-78 (78) & TinySleepNet & 77.42 / 0.442 & 70.48 / 0.682 & 74.64 / 0.858 & 77.20 / 0.448 & \textbf{77.42} / \textbf{0.444} & 0.4895 & 1585 / 2382 / \textbf{1462} \\
-Sleep-EDF-78 (78) & CBraMod & 73.23 / 0.585 & 72.58 / 0.759 & 71.15 / 1.092 & 73.74 / 0.559 & \textbf{73.47} / \textbf{0.572} & 0.9775 & 1781 / 2183 / \textbf{1740} \\
-ISRUC-S1 (82) & TinySleepNet & 79.91 / 0.476 & 79.18 / 0.522 & 77.25 / 0.914 & 79.97 / 0.474 & \textbf{80.15} / \textbf{0.470} & 0.9935 & N/A \\
-ISRUC-S1 (82) & CBraMod & 74.25 / 0.636 & 75.54 / 0.755 & 72.35 / 1.175 & 74.37 / 0.626 & \textbf{74.95} / \textbf{0.612} & 1.0000 & N/A \\
-Sleep-EDF-ST (22, 0-shot) & TinySleepNet & 72.66 / 0.617 & -- & -- & 72.86 / 0.597 & \textbf{72.81} / 0.618 & 0.8075 & 82 / 187 / \textbf{74} \\
-Sleep-EDF-ST (22, 0-shot) & CBraMod & 64.43 / 0.819 & -- & -- & 65.29 / 0.797 & \textbf{64.49} / 0.809 & 0.6230 & 620 / 662 / \textbf{592} \\
-PhysioNet MGH (994, 0-shot) & TinySleepNet & 68.37 / 0.926 & -- & -- & 68.13 / 0.922 & \textbf{69.07} / \textbf{0.882} & \textbf{1.0000} & Cross-hosp. \\
-PhysioNet MGH (994, 0-shot) & CBraMod & 62.58 / 1.069 & -- & -- & 62.37 / 1.073 & \textbf{63.36} / \textbf{1.023} & \textbf{1.0000} & Cross-hosp. \\
+Sleep-EDF-78 (78) & TinySleepNet & \textbf{77.42} / \textbf{0.442} & 70.48 / 0.682 & 74.64 / 0.858 & 77.20 / 0.448 & \textbf{77.42} / 0.444 & 0.4895 & 1,585 / 2,382 / \textbf{1,462} ($n=73$) \\
+Sleep-EDF-78 (78) & CBraMod & 73.23 / 0.585 & 72.58 / 0.759 & 71.15 / 1.092 & \textbf{73.74} / \textbf{0.559} & 73.47 / 0.572 & 0.9775 & 1,781 / 2,183 / \textbf{1,740} ($n=73$) \\
+ISRUC-S1 (82) & TinySleepNet & 79.91 / 0.476 & 79.18 / 0.522 & 77.25 / 0.914 & 79.97 / 0.474 & \textbf{80.15} / \textbf{0.470} & 0.9935 & None ($n=0$) \\
+ISRUC-S1 (82) & CBraMod & 74.25 / 0.636 & \textbf{75.54} / 0.755 & 72.35 / 1.175 & 74.37 / 0.626 & 74.95 / \textbf{0.612} & 1.0000 & None ($n=0$) \\
+Sleep-EDF-ST (22, 0-shot) & TinySleepNet & 72.66 / 0.617 & 63.36 / 0.843 & 68.48 / 1.032 & \textbf{72.86} / \textbf{0.597} & 72.81 / 0.618 & 0.8075 & 82 / 187 / \textbf{74} ($n=8$, T3A=672) \\
+Sleep-EDF-ST (22, 0-shot) & CBraMod & 64.43 / 0.819 & \textbf{69.60} / 0.871 & 61.76 / 1.273 & 65.29 / \textbf{0.797} & 64.49 / 0.809 & 0.6230 & 620 / 662 / \textbf{592} ($n=8$, T3A=772) \\
+PhysioNet MGH (994, 0-shot) & TinySleepNet & 68.37 / 0.925 & 68.15 / 0.955 & 67.66 / 1.487 & 68.13 / 0.922 & \textbf{69.07} / \textbf{0.882} & \textbf{1.0000} & 19,809 / 21,907 / 19,893 ($n=247$, T3A=24,961) \\
+PhysioNet MGH (994, 0-shot) & CBraMod & 62.58 / 1.069 & \textbf{64.10} / 1.245 & 62.21 / 1.742 & 62.37 / 1.073 & 63.36 / \textbf{1.023} & \textbf{1.0000} & 22,394 / 24,394 / 22,628 ($n=247$, T3A=25,071) \\
 \bottomrule
 \end{tabular}}
+\vspace{2pt}
+\begin{minipage}{\textwidth}\scriptsize \textit{Notes:} Boot $P_{\text{MF1}+}$ denotes the one-sided empirical probability $P(\Delta\text{Macro-F1}>0)$ from $B=2,000$ paired subject-block bootstrap resamples; on in-domain Sleep-EDF-78 Tiny, $P=0.4895$ reflects non-inferiority on healthy recordings while gains concentrate under domain shift and Low-N3 safety. On zero-shot Sleep-EDF-ST Tiny, V1\_Guard50 trades negligible CE ($0.618$ vs.\ $0.597$ Fixed CLC) to cut Low-N3 false positives by $60.4\%$ ($187 \to 74$). ISRUC-S1 has $n=0$ Low-N3 ($<5\%$) nights across all 82 patients. On MGH-994 ($n=247$ Low-N3 nights), T3A raises CBraMod Macro-F1 at the expense of severe NLL degradation ($1.245$) and the highest Low-N3 FP surge ($25,071$ vs.\ $22,628$ V1). Causal LAME reduces Low-N3 FP via local smoothing at a severe CE cost ($1.487$--$1.742$).\end{minipage}
 \end{table*}

@@ -1,20 +1,23 @@
 \begin{table*}[t]
 \centering
-\caption{Pillar 2 \& 3 Sealed 5-Fold CV and Zero-Shot ST Results: $+2$\,min Forecast Cross-Entropy ($\downarrow$) and Scenario A Matched-Recall ($R=70\%$) Safe-N3 Macro-ACR (\%) and Sustained-N3 Leave-N3 Rate (\%, $\downarrow$).}
+\caption{Pillar 2 \& 3 Sealed 5-Fold CV and Zero-Shot ST Results: $+2$\,min Forecast Cross-Entropy ($\downarrow$) and Full 4-Tier Ablation ($T1 \to T2 \to T3_{\text{FIFO32}} \to T3_{\text{Bal32}}$) at Matched Recall $R=70\%$.}
 \label{tab:pillar23_main}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccccccc}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccccccccccc}
 \toprule
- & $h=4$ CE & \multicolumn{5}{c}{Safe-N3 @ $R=70\%$ Macro-ACR (\%, $\downarrow$)} & \multicolumn{3}{c}{Sust.-N3 @ $R=70\%$ Leave-N3 (\%, $\downarrow$)} & Boot $P_{\text{ACR}}$ \\
-\cmidrule(lr){3-7}\cmidrule(lr){8-10}
-Track & Pers / Mkv / \textbf{T3} & B1 SWA & B2 Conf & B3 SM & B4 LR & \textbf{T3\_Bal32} & B2 Conf & B4 LR & \textbf{T3\_Bal32} & vs B2 / B4 \\
+ & $h=4$ CE & \multicolumn{6}{c}{Safe-N3 @ $R=70\%$ Macro-ACR (\%, $\downarrow$)} & \multicolumn{6}{c}{Sustained-N3 @ $R=70\%$ Leave-N3 Rate (\%, $\downarrow$)} & Boot $P_{\text{ACR}}$ \\
+\cmidrule(lr){3-8}\cmidrule(lr){9-14}
+Track & Pers / Mkv / \textbf{T3} & B2 & B4 & T1 & T2 & T3$_{\text{FIFO}}$ & \textbf{T3$_{\text{Bal}}$} & B2 & B4 & T1 & T2 & T3$_{\text{FIFO}}$ & \textbf{T3$_{\text{Bal}}$} & T3$_{\text{Bal}}$ $>$ B2 / T2 \\
 \midrule
-ISRUC-S1 Tiny & 1.196 / 0.892 / \textbf{0.826} & 26.34 & 7.27 & 7.25 & 6.81 & \textbf{6.52} & 15.81 & 14.91 & \textbf{15.14} & 0.9995 / 0.9685 \\
-ISRUC-S1 CBraMod & 1.299 / 0.940 / \textbf{0.864} & 26.34 & 7.24 & 7.17 & 6.86 & \textbf{6.10} & 16.21 & 14.19 & \textbf{12.74} & 1.0000 / 0.9980 \\
-Sleep-EDF-78 Tiny & 0.813 / 0.694 / \textbf{0.628} & 46.59 & 7.78 & 7.79 & 6.48 & \textbf{5.85} & 34.59 & 25.00 & \textbf{24.94} & 1.0000 / 0.9930 \\
-Sleep-EDF-78 CBraMod & 0.956 / 0.764 / \textbf{0.684} & 46.59 & 7.77 & 7.79 & 6.41 & \textbf{6.09} & 34.43 & 26.25 & \textbf{25.29} & 1.0000 / 0.9085 \\
-Sleep-EDF-ST Tiny (0-shot) & 1.035 / 0.869 / \textbf{0.805} & 23.32 & 4.74 & 4.74 & 4.54 & \textbf{4.16} & 23.01 & 19.06 & \textbf{19.08} & 0.9435 / 0.9140 \\
-Sleep-EDF-ST CBraMod (0-shot) & 1.280 / 0.992 / \textbf{0.797} & 23.32 & 4.71 & 4.72 & 4.57 & \textbf{4.16} & 21.39 & 20.23 & \textbf{19.88} & 0.9950 / 0.9555 \\
+ISRUC-S1 Tiny & 1.196 / 0.892 / \textbf{0.826} & 7.27 & 6.81 & 6.51 & 6.60 & \textbf{6.43} & 6.52 & 15.81 & 14.91 & 14.90 & \textbf{14.47} & 14.92 & 15.14 & 0.9995 / 0.7465 \\
+ISRUC-S1 CBraMod & 1.299 / 0.940 / \textbf{0.864} & 7.24 & 6.86 & \textbf{6.02} & \textbf{6.01} & \textbf{6.01} & 6.10 & 16.21 & 14.19 & 13.06 & \textbf{12.55} & 12.93 & 12.74 & 1.0000 / 0.1820 \\
+Sleep-EDF-78 Tiny & 0.813 / 0.694 / \textbf{0.628} & 7.78 & 6.48 & 6.21 & 5.98 & \textbf{5.78} & 5.85 & 34.59 & 25.00 & 24.74 & 25.65 & \textbf{23.17} & 24.94 & 1.0000 / 0.7400 \\
+Sleep-EDF-78 CBraMod & 0.956 / 0.764 / \textbf{0.684} & 7.77 & 6.41 & \textbf{5.97} & 5.98 & 6.05 & 6.09 & 34.43 & 26.25 & \textbf{23.82} & 26.09 & 25.73 & 25.29 & 1.0000 / 0.2015 \\
+Sleep-EDF-ST Tiny (0-shot) & 1.035 / 0.869 / \textbf{0.805} & 4.74 & 4.54 & 4.28 & \textbf{4.15} & 4.20 & 4.16 & 23.01 & 19.06 & \textbf{18.69} & 19.68 & 18.80 & 19.08 & 0.9435 / 0.5570 \\
+Sleep-EDF-ST CBraMod (0-shot) & 1.280 / 0.992 / \textbf{0.797} & 4.71 & 4.57 & 4.19 & 4.25 & \textbf{4.17} & \textbf{4.16} & 21.39 & 20.23 & 20.11 & 19.85 & \textbf{19.52} & 19.88 & 0.9950 / 0.4665 \\
 \bottomrule
 \end{tabular}}
+\vspace{2pt}
+\begin{minipage}{\textwidth}\scriptsize \textit{Notes:} B4 uses the exact same 31-d instantaneous + ultradian clock input ($17$-d T1 + $14$-d T2) as T2. Boot $P_{\text{ACR}}$ is the paired subject-block bootstrap win probability $P(\Delta\text{ACR}<0)$ ($B=2,000$).\end{minipage}
 \end{table*}

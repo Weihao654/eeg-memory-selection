@@ -1,32 +1,33 @@
-\begin{table}[t]
+\begin{table*}[t]
 \centering
-\caption{Edge Deployment Breakdown (1-Thread CPU, 30\,s Epoch) and Frozen vs.\ Unfrozen Fine-Tuning Pilot (Val 2-Fold).}
+\caption{Complete Edge Compute Profiling Across All 4 Backbone+Forecaster Configurations (Panel A) and Frozen vs.\ Unfrozen Fine-Tuning Pilot (Panel B).}
 \label{tab:edge_and_frozen}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{lcc}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
 \toprule
-\multicolumn{3}{l}{\textit{Panel A: End-to-End Single-Thread CPU Latency (ms)}} \\
+\multicolumn{5}{l}{\textit{Panel A: Single-Thread Desktop x86-64 CPU Latency (ms / 30\,s epoch), Exact MACs, Static Weights, and Dynamic Runtime RAM}} \\
 \midrule
-Pipeline Stage & 2-ch 100\,Hz & 6-ch 200\,Hz \\
+Metric & Tiny 2-ch (100\,Hz) & Tiny 6-ch (200\,Hz) & CBraMod 2-ch (100\,Hz) & CBraMod 6-ch (200\,Hz) \\
 \midrule
-Welch Spectral (SWA/HF) & 0.232 & 0.365 \\
-CausalTinySleepNet (Encode + 2B) & 2.199 & 2.804 \\
-V1\_Guard50 + T2 Clocks & 0.086 & 0.085 \\
-T3 Balanced-32 Memory Update & 0.054 & 0.055 \\
-CausalGRU Forecaster + Gate & 1.101 & 1.129 \\
+Total Params (Backbone + 77.6K Head) & 1,274,333 & 1,395,933 & 6,753,598 & 6,958,398 \\
+Static Read-Only Weights (fp32 / int8 est.) & 4.86 / 1.22\,MB & 5.33 / 1.33\,MB & 25.76 / 6.44\,MB & 26.54 / 6.64\,MB \\
+Dynamic Persistent Runtime State (excl.\ weights) & \multicolumn{4}{c}{\textbf{79,824\,B (77.95\,KB $<$ 100\,KB)}} \\
+Exact Forward Compute (MACs / 30\,s epoch) & 42.50\,M & 58.24\,M & 326.94\,M & 913.56\,M \\
+Preproc.\ (Welch/Resamp.) + 1-Epoch Encode (1T ms) & 3.01 & 4.53 & 21.12 & 46.70 \\
+Context $L=20$ + V1 + T3 Bal-32 + CausalGRU (1T ms) & 3.25 & 3.35 & 4.60 & 5.02 \\
+\textbf{Total E2E 1T CPU Mean / p95 (ms)} & \textbf{6.26 / 7.96} & \textbf{7.88 / 9.13} & \textbf{25.71 / 32.84} & \textbf{51.72 / 63.94} \\
+Desktop 1T Real-Time Speedup (vs.\ 30\,s epoch) & \textbf{4,791$\times$} & \textbf{3,807$\times$} & \textbf{1,167$\times$} & \textbf{580$\times$} \\
+Est.\ ARM Cortex-A76 1T fp32 / Cortex-M55 int8 (ms) & 17.7 / 242.9 & 24.3 / 332.8 & 136.2 / 1868.2 & 380.6 / 5220.3 \\
 \midrule
-\textbf{Total E2E Mean / p95 (ms)} & \textbf{3.67 / 4.28} & \textbf{4.44 / 4.94} \\
-Real-Time Speedup (30\,s epoch) & \textbf{8,169$\times$} & \textbf{6,759$\times$} \\
-Persistent Runtime State & \multicolumn{2}{c}{\textbf{79,824\,B (77.95\,KB $<$ 100\,KB)}} \\
+\multicolumn{5}{l}{\textit{Panel B: Frozen Backbone + T3 vs.\ Joint Unfrozen Fine-Tuning Pilot (2-Fold Validation Set, \texttt{test\_calls = 0})}} \\
 \midrule
-\multicolumn{3}{l}{\textit{Panel B: Frozen Backbone + T3 vs.\ Joint Unfrozen Fine-Tuning (Pilot)}} \\
+Pilot Metric (Val 2-Fold) & \multicolumn{2}{c}{ISRUC-S1 Tiny (Frozen / Unfrozen)} & \multicolumn{2}{c}{Sleep-EDF-78 Tiny (Frozen / Unfrozen)} \\
 \midrule
-Pilot Metric (Val 2-Fold) & ISRUC (Frz / Unf) & SC (Frz / Unf) \\
-\midrule
-Current Stage V1 MF1 (\%) & \textbf{80.64} / 80.63 & \textbf{77.32} / 77.06 \\
-pred-N3 Arousal AUROC & \textbf{0.677} / 0.655 & \textbf{0.629} / 0.623 \\
-pred-N3 Leave-N3 AUROC & \textbf{0.781} / 0.759 & \textbf{0.882} / 0.877 \\
-Sust.-N3 R70 Leave-N3 (\%) & \textbf{13.10} / 14.74 & \textbf{19.02} / 20.77 \\
+Current Staging V1 Macro-F1 (\%) & \multicolumn{2}{c}{\textbf{80.64} / 80.63} & \multicolumn{2}{c}{\textbf{77.32} / 77.06} \\
+pred-N3 Arousal / Leave-N3 AUROC & \multicolumn{2}{c}{\textbf{0.677} / 0.655 \& \textbf{0.781} / 0.759} & \multicolumn{2}{c}{\textbf{0.629} / 0.623 \& \textbf{0.882} / 0.877} \\
+Sustained-N3 $R=70\%$ Leave-N3 Rate (\%) & \multicolumn{2}{c}{\textbf{13.10} / 14.74} & \multicolumn{2}{c}{\textbf{19.02} / 20.77} \\
 \bottomrule
 \end{tabular}}
-\end{table}
+\vspace{2pt}
+\begin{minipage}{\textwidth}\scriptsize \textit{Notes:} Desktop CPU benchmarks measured on Intel64 Family 6 Model 183 (1 thread, PyTorch 2.6.0). Embedded ARM projections derive analytically from exact MAC counts (25\% fp32 / 35\% int8 effective utilization): TinySleepNet targets ultra-low-power wearable MCUs ($<340$\,ms on Cortex-M55 int8, $1.22$--$1.33$\,MB), whereas 6-ch CBraMod targets bedside/edge ARM Cortex-A76/A55 SoCs ($<385$\,ms, $6.64$\,MB int8, $580\times$ desktop 1T RT).\end{minipage}
+\end{table*}

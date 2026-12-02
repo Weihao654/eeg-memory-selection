@@ -56,7 +56,7 @@ eeg_memory_selection/
 │   ├── m1_m2_neurduo/                     # M1/M2 实验脚本、单元测试与 5 折封装结果
 │   ├── route2_generalization/             # Route 2 (TinySleepNet/CBraMod + TTA/亚组) 脚本、报告与 12 份封装 JSON
 │   └── dynamics_gating/                   # Phase 1A–4 + Colab C1/C2 因果预测与安全门控脚本、报告与封装 JSON
-├── paper_unified/                         # 统一论文提纲、图表一键复现脚本、6 份 LaTeX 表与 5 组 300-DPI 图
+├── paper_unified/                         # 统一论文提纲、revision/ (M1–M6 Major Revision 封装实验)、6 份 LaTeX 表与 6 组 300-DPI 图
 └── tests/                                 # 仓库契约单元测试
 ```
 
@@ -72,7 +72,7 @@ python -m pip install -e ".[test,plotting]"
 # 1. 运行基线契约测试与 M1/M2 自包含单元测试
 python -m pytest -q tests/ experiments/m1_m2_neurduo/
 
-# 2. 从仓库内封装 JSON 复现全部 6 份 IEEE LaTeX 表格与 5 组 300-DPI 图像（含 SHA-256 校验）
+# 2. 从仓库内封装 JSON 复现全部 6 份 IEEE LaTeX 表格与 6 组 300-DPI 图像（含 SHA-256 校验）
 python paper_unified/generate_tables_and_figures.py
 ```
 

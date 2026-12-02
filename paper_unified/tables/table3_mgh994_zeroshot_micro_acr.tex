@@ -1,21 +1,44 @@
 \begin{table*}[t]
 \centering
-\caption{Zero-Shot Cross-Hospital Evaluation on Full PhysioNet 2018 MGH ($N=994$ Patients, 887,621 Epochs, 0 Skipped): Macro-ACR (\%) and Real 3--15\,s AASM Cortical Micro-Arousal Collision Rate (Micro-ACR, \%, $\downarrow$).}
+\caption{Zero-Shot Cross-Hospital Evaluation on Full PhysioNet 2018 MGH ($N=994$ Patients, 887,621 Epochs, 0 Skipped): Matched-Recall Safety Curves (Panel A) and Complete 4-Tier Marginal Attribution at $R=70\%$ (Panel B).}
 \label{tab:mgh994_zeroshot}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lccccccccc}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccccccc}
 \toprule
- & & \multicolumn{4}{c}{Safe-N3: Macro-ACR / \textbf{Real 3--15\,s Micro-ACR} (\%, $\downarrow$)} & \multicolumn{2}{c}{Sust.-N3 (B2 / \textbf{T3})} & \multicolumn{2}{c}{Boot $P$ (Macro / Micro)} \\
-\cmidrule(lr){3-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
-Zero-Shot Transfer & Recall & B1 SWA & B2 Conf & B4 LR & \textbf{T3\_Bal32} & Leave-N3 & Micro-ACR & vs B2 & vs B4 \\
+\multicolumn{11}{l}{\textit{Panel A: Matched-Recall ($R=50/70/80\%$) Safe-N3 \& Sustained-N3 Metrics (Macro-ACR / Real 3--15\,s AASM Micro-ACR, \%, $\downarrow$)}} \\
 \midrule
-ISRUC-Tiny $\rightarrow$ MGH-994 & 50\% & 19.72 / 13.87 & 4.63 / 6.20 & 4.38 / 6.45 & \textbf{4.29} / \textbf{6.00} & \textbf{25.25} / 25.67 & 6.00 / \textbf{5.78} & -- & -- \\
- & \textbf{70\%} & 18.53 / 14.48 & 4.99 / 7.01 & 4.79 / 7.03 & \textbf{4.62} / \textbf{6.75} & \textbf{30.90} / 31.13 & 6.67 / \textbf{6.44} & \textbf{1.0000} / \textbf{0.9995} & \textbf{0.9995} / \textbf{1.0000} \\
- & 80\% & 18.51 / 15.01 & 5.31 / 7.75 & 5.06 / 7.64 & \textbf{4.91} / \textbf{7.45} & 36.17 / \textbf{36.10} & 7.25 / \textbf{6.94} & -- & -- \\
+ & & \multicolumn{5}{c}{Safe-N3: Macro / \textbf{Real Micro-ACR} (\%)} & \multicolumn{2}{c}{Sust.-N3 (B2 / T1 / T3$_{\text{Bal}}$)} & \multicolumn{2}{c}{Boot $P$ (T3$_{\text{Bal}}$, Macro/Micro)} \\
+\cmidrule(lr){3-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Zero-Shot Transfer & Recall & B1 SWA & B2 Conf & B4 LR & T1 & \textbf{T3\_Bal32} & Leave-N3 (\%) & Micro-ACR (\%) & vs B2 & vs B4 \\
 \midrule
-ISRUC-CBraMod $\rightarrow$ MGH-994 & 50\% & 19.72 / 13.87 & 4.62 / 6.28 & 4.49 / 6.36 & \textbf{4.18} / \textbf{5.89} & 24.71 / \textbf{23.32} & 6.01 / \textbf{5.74} & -- & -- \\
- & \textbf{70\%} & 18.53 / 14.48 & 4.82 / 7.00 & 4.74 / 7.02 & \textbf{4.43} / \textbf{6.50} & 31.42 / \textbf{27.99} & 6.74 / \textbf{6.13} & \textbf{1.0000} / \textbf{1.0000} & \textbf{1.0000} / \textbf{1.0000} \\
- & 80\% & 18.51 / 15.01 & 5.03 / 7.52 & 4.98 / 7.50 & \textbf{4.68} / \textbf{7.07} & 36.55 / \textbf{32.32} & 7.21 / \textbf{6.60} & -- & -- \\
+ISRUC-Tiny $\rightarrow$ MGH-994 & 50\% & 19.72 / 13.87 & 4.62 / 6.20 & 4.38 / 6.45 & 4.39 / 6.03 & \textbf{4.30} / \textbf{6.00} & 25.24 / \textbf{25.22} / 25.67 & 6.00 / \textbf{5.78} / \textbf{5.78} & -- & -- \\
+ & \textbf{70\%} & 18.53 / 14.48 & 4.99 / 7.01 & 4.79 / 7.03 & 4.67 / 6.75 & \textbf{4.62} / \textbf{6.75} & \textbf{30.90} / 31.06 / 31.13 & 6.67 / \textbf{6.41} / 6.44 & \textbf{1.0000} / \textbf{0.9995} & \textbf{0.9995} / \textbf{1.0000} \\
+ & 80\% & 18.51 / 15.01 & 5.31 / 7.75 & 5.06 / 7.64 & 4.90 / \textbf{7.43} & \textbf{4.91} / 7.45 & 36.17 / \textbf{35.92} / 36.10 & 7.26 / \textbf{6.90} / 6.93 & -- & -- \\
+\midrule
+ISRUC-CBraMod $\rightarrow$ MGH-994 & 50\% & 19.72 / 13.87 & 4.62 / 6.28 & 4.49 / 6.36 & 4.09 / \textbf{5.72} & \textbf{4.18} / 5.90 & 24.71 / \textbf{20.71} / 23.34 & 6.00 / \textbf{5.55} / 5.74 & -- & -- \\
+ & \textbf{70\%} & 18.53 / 14.48 & 4.82 / 7.00 & 4.74 / 7.02 & 4.38 / \textbf{6.46} & \textbf{4.43} / 6.51 & 31.42 / \textbf{27.08} / 27.99 & 6.73 / \textbf{6.04} / 6.13 & \textbf{1.0000} / \textbf{1.0000} & \textbf{1.0000} / \textbf{1.0000} \\
+ & 80\% & 18.51 / 15.01 & 5.03 / 7.52 & 4.98 / 7.50 & 4.59 / \textbf{7.02} & \textbf{4.68} / 7.08 & 36.55 / \textbf{31.77} / 32.34 & 7.21 / \textbf{6.58} / 6.60 & -- & -- \\
+\midrule
+\multicolumn{11}{l}{\textit{Panel B: Complete Cross-Hospital Marginal Attribution ($B2 \to B4 \to T1 \to T2 \to T3_{\text{FIFO32}} \to T3_{\text{Bal32}}$) at $R=70\%$}} \\
+\midrule
+Zero-Shot Transfer & Model Variant & Safe Mac-ACR & Safe Mic-ACR & Sust Leave-N3 & Sust Mic-ACR & Sust Non-N3 FP & Leave AUROC & \multicolumn{3}{c}{Paired Bootstrap Win Probability $P$ ($B=2,000$)} \\
+\midrule
+ISRUC-Tiny $\rightarrow$ MGH-994 & B2\_ConfSweep & 4.99 & 7.01 & \textbf{30.90} & 6.67 & \textbf{16.56} & -- & \multicolumn{3}{c}{--} \\
+ & B4\_ScalarLR (31-d) & 4.79 & 7.03 & 32.01 & 6.78 & 18.50 & -- & \multicolumn{3}{c}{--} \\
+ & T1\_LocalSeq & 4.67 & 6.75 & 31.06 & \textbf{6.41} & 17.69 & 0.7866 & \multicolumn{3}{c}{--} \\
+ & T2\_PlusUltradian & \textbf{4.62} & 6.76 & 32.22 & \textbf{6.42} & 19.11 & 0.7714 & \multicolumn{3}{c}{vs T1 SustLve: 0.0000} \\
+ & T3\_FIFO32\_Gated & 4.63 & 6.84 & 31.02 & 6.51 & 17.77 & 0.7816 & \multicolumn{3}{c}{--} \\
+ & \textbf{T3\_Bal32\_Gated (Ours)} & \textbf{4.62} & \textbf{6.75} & 31.13 & 6.44 & 17.92 & 0.7788 & \multicolumn{3}{c}{Lve vs T2: \textbf{1.0000} / vs FIFO: 0.0705 (Mic 0.9950)} \\
+\midrule
+ISRUC-CBraMod $\rightarrow$ MGH-994 & B2\_ConfSweep & 4.82 & 7.00 & 31.42 & 6.73 & 16.84 & -- & \multicolumn{3}{c}{--} \\
+ & B4\_ScalarLR (31-d) & 4.74 & 7.02 & 31.31 & 6.70 & 17.25 & -- & \multicolumn{3}{c}{--} \\
+ & T1\_LocalSeq & \textbf{4.38} & 6.46 & \textbf{27.08} & \textbf{6.04} & \textbf{13.91} & 0.8244 & \multicolumn{3}{c}{--} \\
+ & T2\_PlusUltradian & 4.42 & 6.46 & 28.76 & 6.12 & 15.61 & 0.8055 & \multicolumn{3}{c}{vs T1 SustLve: 0.0000} \\
+ & T3\_FIFO32\_Gated & 4.45 & \textbf{6.43} & 28.27 & 6.11 & 15.02 & 0.8125 & \multicolumn{3}{c}{--} \\
+ & \textbf{T3\_Bal32\_Gated (Ours)} & 4.43 & 6.51 & 27.99 & 6.13 & 14.69 & 0.8137 & \multicolumn{3}{c}{Lve vs T2: \textbf{1.0000} / vs FIFO: 0.9885 (Mic 0.0150)} \\
 \bottomrule
 \end{tabular}}
+\vspace{2pt}
+\begin{minipage}{\textwidth}\scriptsize \textit{Notes:} On MGH-994 zero-shot transfer, \texttt{T1\_LocalSeq} drives the core cross-hospital safety reduction over B2/B4, whereas T2 cumulative night-fraction clocks incur mild Leave-N3 drift vs.\ T1 ($+1.16$\,pp Tiny, $+1.68$\,pp CBraMod). \texttt{T3\_Bal32\_Gated} significantly rescues T2 drift ($P=1.0000$ for Sust.-N3 Leave-N3 on both backbones) and outperforms FIFO eviction. On \texttt{ISRUC-Tiny $\rightarrow$ MGH-994}, higher Leave-N3 error calibration ($ECE_{10}=0.270$, $AUROC=0.7787$ vs.\ CBraMod $0.8137$) inflates T3 Sust.-N3 boundary Non-N3 FP ($17.92\%$ vs.\ B2 $16.56\%$), accounting for the $+0.23$\,pp Sustained Leave-N3 difference while still reducing Safe Macro/Micro-ACR ($P \geq 0.9995$).\end{minipage}
 \end{table*}

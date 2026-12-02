@@ -1,0 +1,597 @@
+{
+  "created_at_utc": "2026-12-01T15:02:58.279229+00:00",
+  "test_calls": 0,
+  "platform": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "machine": "AMD64",
+    "python": "3.11.7",
+    "torch": "2.6.0+cu126",
+    "note": "Desktop/workstation Intel x86-64 reference; analytical ARM projections included."
+  },
+  "forecaster_head_params": 77592,
+  "persistent_runtime_state": {
+    "v1_train_refs_mu_pi_bytes": 40,
+    "v1_running_accum_bytes": 88,
+    "l20_ring_buffer_bytes": 21920,
+    "t2_ultradian_state_bytes": 128,
+    "t3_bal32_keys_values_bytes": 36608,
+    "t3_delay_20epoch_buffer_bytes": 21040,
+    "total_bytes": 79824,
+    "total_kb": 77.95,
+    "note": "Dynamic persistent runtime RAM only; excludes read-only static model weights."
+  },
+  "models": {
+    "sc_tiny": {
+      "kind": "tinysleepnet",
+      "in_ch": 2,
+      "fs_raw_hz": 100,
+      "backbone_params_total": 1196741,
+      "backbone_params_trainable": 1196741,
+      "forecaster_params": 77592,
+      "combined_params_total": 1274333,
+      "static_weights_mb": {
+        "backbone_fp32_mb": 4.57,
+        "combined_fp32_mb": 4.86,
+        "combined_fp16_mb": 2.43,
+        "combined_int8_est_mb": 1.22
+      },
+      "compute_cost": {
+        "encode_flops": 66468864,
+        "encode_macs": 33234432,
+        "context_l20_flops": 14443520,
+        "context_l20_macs": 7221760,
+        "forecaster_p2_flops": 4086912,
+        "forecaster_p2_macs": 2043456,
+        "total_flops": 84999296,
+        "total_macs": 42499648,
+        "total_gflops": 0.084999,
+        "total_gmacs": 0.0425,
+        "total_mflops": 84.999,
+        "total_mmacs": 42.5
+      },
+      "bench_1t": {
+        "n_threads": 1,
+        "warmup": 30,
+        "iters": 200,
+        "components_ms": {
+          "prep_welch_encode": {
+            "mean_ms": 3.0147,
+            "std_ms": 0.532,
+            "p50_ms": 2.8494,
+            "p95_ms": 3.9854,
+            "p99_ms": 4.8128
+          },
+          "context_l20": {
+            "mean_ms": 1.0836,
+            "std_ms": 0.2607,
+            "p50_ms": 1.0124,
+            "p95_ms": 1.3994,
+            "p99_ms": 1.9414
+          },
+          "pillar1_v1_plus_t3_bank": {
+            "mean_ms": 0.2922,
+            "std_ms": 0.0528,
+            "p50_ms": 0.2762,
+            "p95_ms": 0.3974,
+            "p99_ms": 0.4379
+          },
+          "pillar2_causal_gru_head": {
+            "mean_ms": 1.8716,
+            "std_ms": 0.4693,
+            "p50_ms": 1.7625,
+            "p95_ms": 2.4975,
+            "p99_ms": 3.2328
+          }
+        },
+        "pillar1_plus_t3_ms": 4.39,
+        "total_e2e": {
+          "mean_ms": 6.262,
+          "std_ms": 0.9661,
+          "p50_ms": 5.9204,
+          "p95_ms": 7.9608,
+          "p99_ms": 10.2126
+        },
+        "rt_speedup_30s": 4790.8
+      },
+      "bench_4t": {
+        "n_threads": 4,
+        "warmup": 30,
+        "iters": 200,
+        "components_ms": {
+          "prep_welch_encode": {
+            "mean_ms": 3.779,
+            "std_ms": 0.7547,
+            "p50_ms": 3.5494,
+            "p95_ms": 5.486,
+            "p99_ms": 6.0904
+          },
+          "context_l20": {
+            "mean_ms": 2.5704,
+            "std_ms": 0.4988,
+            "p50_ms": 2.43,
+            "p95_ms": 3.706,
+            "p99_ms": 3.8415
+          },
+          "pillar1_v1_plus_t3_bank": {
+            "mean_ms": 0.3443,
+            "std_ms": 0.0862,
+            "p50_ms": 0.3245,
+            "p95_ms": 0.4244,
+            "p99_ms": 0.7834
+          },
+          "pillar2_causal_gru_head": {
+            "mean_ms": 2.8333,
+            "std_ms": 0.5113,
+            "p50_ms": 2.7073,
+            "p95_ms": 3.9022,
+            "p99_ms": 4.5933
+          }
+        },
+        "pillar1_plus_t3_ms": 6.694,
+        "total_e2e": {
+          "mean_ms": 9.527,
+          "std_ms": 1.2069,
+          "p50_ms": 9.2899,
+          "p95_ms": 11.6488,
+          "p99_ms": 12.9963
+        },
+        "rt_speedup_30s": 3148.9
+      },
+      "embedded_projections": {
+        "cortex_a72_1t_fp32_rpi4": {
+          "desc": "ARM Cortex-A72 (1.5 GHz, 1T NEON fp32)",
+          "est_epoch_ms": 56.67,
+          "rt_speedup_30s": 529.4,
+          "feasible_30s_budget": true
+        },
+        "cortex_a76_1t_fp32_rpi5": {
+          "desc": "ARM Cortex-A76 (2.4 GHz, 1T NEON fp32)",
+          "est_epoch_ms": 17.71,
+          "rt_speedup_30s": 1694.1,
+          "feasible_30s_budget": true
+        },
+        "cortex_a55_1t_int8_wearable": {
+          "desc": "ARM Cortex-A55 (1.8 GHz, 1T int8 dotprod)",
+          "est_epoch_ms": 16.86,
+          "rt_speedup_30s": 1778.8,
+          "feasible_30s_budget": true
+        },
+        "cortex_m55_ethos_mcu_int8": {
+          "desc": "ARM Cortex-M55 / low-power MCU (400 MHz int8)",
+          "est_epoch_ms": 242.86,
+          "rt_speedup_30s": 123.5,
+          "feasible_30s_budget": true
+        }
+      }
+    },
+    "isruc_tiny": {
+      "kind": "tinysleepnet",
+      "in_ch": 6,
+      "fs_raw_hz": 200,
+      "backbone_params_total": 1318341,
+      "backbone_params_trainable": 1318341,
+      "forecaster_params": 77592,
+      "combined_params_total": 1395933,
+      "static_weights_mb": {
+        "backbone_fp32_mb": 5.03,
+        "combined_fp32_mb": 5.33,
+        "combined_fp16_mb": 2.66,
+        "combined_int8_est_mb": 1.33
+      },
+      "compute_cost": {
+        "encode_flops": 97956864,
+        "encode_macs": 48978432,
+        "context_l20_flops": 14443520,
+        "context_l20_macs": 7221760,
+        "forecaster_p2_flops": 4086912,
+        "forecaster_p2_macs": 2043456,
+        "total_flops": 116487296,
+        "total_macs": 58243648,
+        "total_gflops": 0.116487,
+        "total_gmacs": 0.058244,
+        "total_mflops": 116.487,
+        "total_mmacs": 58.244
+      },
+      "bench_1t": {
+        "n_threads": 1,
+        "warmup": 30,
+        "iters": 200,
+        "components_ms": {
+          "prep_welch_encode": {
+            "mean_ms": 4.5342,
+            "std_ms": 0.4444,
+            "p50_ms": 4.4825,
+            "p95_ms": 5.3192,
+            "p99_ms": 6.0393
+          },
+          "context_l20": {
+            "mean_ms": 1.1081,
+            "std_ms": 0.2047,
+            "p50_ms": 1.0768,
+            "p95_ms": 1.3617,
+            "p99_ms": 1.7472
+          },
+          "pillar1_v1_plus_t3_bank": {
+            "mean_ms": 0.3259,
+            "std_ms": 0.0641,
+            "p50_ms": 0.3122,
+            "p95_ms": 0.4528,
+            "p99_ms": 0.5685
+          },
+          "pillar2_causal_gru_head": {
+            "mean_ms": 1.9112,
+            "std_ms": 0.3938,
+            "p50_ms": 1.8559,
+            "p95_ms": 2.2431,
+            "p99_ms": 3.1561
+          }
+        },
+        "pillar1_plus_t3_ms": 5.968,
+        "total_e2e": {
+          "mean_ms": 7.8794,
+          "std_ms": 0.8068,
+          "p50_ms": 7.8232,
+          "p95_ms": 9.1317,
+          "p99_ms": 11.1669
+        },
+        "rt_speedup_30s": 3807.4
+      },
+      "bench_4t": {
+        "n_threads": 4,
+        "warmup": 30,
+        "iters": 200,
+        "components_ms": {
+          "prep_welch_encode": {
+            "mean_ms": 4.2636,
+            "std_ms": 0.3383,
+            "p50_ms": 4.2208,
+            "p95_ms": 4.9033,
+            "p99_ms": 5.0574
+          },
+          "context_l20": {
+            "mean_ms": 2.3174,
+            "std_ms": 0.2454,
+            "p50_ms": 2.2724,
+            "p95_ms": 2.7634,
+            "p99_ms": 3.1964
+          },
+          "pillar1_v1_plus_t3_bank": {
+            "mean_ms": 0.3273,
+            "std_ms": 0.052,
+            "p50_ms": 0.3184,
+            "p95_ms": 0.3673,
+            "p99_ms": 0.5074
+          },
+          "pillar2_causal_gru_head": {
+            "mean_ms": 2.5543,
+            "std_ms": 0.1866,
+            "p50_ms": 2.5507,
+            "p95_ms": 2.8589,
+            "p99_ms": 3.1565
+          }
+        },
+        "pillar1_plus_t3_ms": 6.908,
+        "total_e2e": {
+          "mean_ms": 9.4626,
+          "std_ms": 0.4916,
+          "p50_ms": 9.4071,
+          "p95_ms": 10.3456,
+          "p99_ms": 10.8215
+        },
+        "rt_speedup_30s": 3170.4
+      },
+      "embedded_projections": {
+        "cortex_a72_1t_fp32_rpi4": {
+          "desc": "ARM Cortex-A72 (1.5 GHz, 1T NEON fp32)",
+          "est_epoch_ms": 77.66,
+          "rt_speedup_30s": 386.3,
+          "feasible_30s_budget": true
+        },
+        "cortex_a76_1t_fp32_rpi5": {
+          "desc": "ARM Cortex-A76 (2.4 GHz, 1T NEON fp32)",
+          "est_epoch_ms": 24.27,
+          "rt_speedup_30s": 1236.2,
+          "feasible_30s_budget": true
+        },
+        "cortex_a55_1t_int8_wearable": {
+          "desc": "ARM Cortex-A55 (1.8 GHz, 1T int8 dotprod)",
+          "est_epoch_ms": 23.11,
+          "rt_speedup_30s": 1298.0,
+          "feasible_30s_budget": true
+        },
+        "cortex_m55_ethos_mcu_int8": {
+          "desc": "ARM Cortex-M55 / low-power MCU (400 MHz int8)",
+          "est_epoch_ms": 332.82,
+          "rt_speedup_30s": 90.1,
+          "feasible_30s_budget": true
+        }
+      }
+    },
+    "sc_cbramod": {
+      "kind": "cbramod",
+      "in_ch": 2,
+      "fs_raw_hz": 100,
+      "backbone_params_total": 6676006,
+      "backbone_params_trainable": 6675806,
+      "forecaster_params": 77592,
+      "combined_params_total": 6753598,
+      "static_weights_mb": {
+        "backbone_fp32_mb": 25.47,
+        "combined_fp32_mb": 25.76,
+        "combined_fp16_mb": 12.88,
+        "combined_int8_est_mb": 6.44
+      },
+      "compute_cost": {
+        "encode_flops": 586825600,
+        "encode_macs": 293412800,
+        "context_l20_flops": 62965760,
+        "context_l20_macs": 31482880,
+        "forecaster_p2_flops": 4086912,
+        "forecaster_p2_macs": 2043456,
+        "total_flops": 653878272,
+        "total_macs": 326939136,
+        "total_gflops": 0.653878,
+        "total_gmacs": 0.326939,
+        "total_mflops": 653.878,
+        "total_mmacs": 326.939
+      },
+      "bench_1t": {
+        "n_threads": 1,
+        "warmup": 15,
+        "iters": 60,
+        "components_ms": {
+          "prep_welch_encode": {
+            "mean_ms": 21.1168,
+            "std_ms": 3.379,
+            "p50_ms": 20.182,
+            "p95_ms": 27.7372,
+            "p99_ms": 32.5107
+          },
+          "context_l20": {
+            "mean_ms": 2.3056,
+            "std_ms": 0.385,
+            "p50_ms": 2.2088,
+            "p95_ms": 2.6956,
+            "p99_ms": 3.6679
+          },
+          "pillar1_v1_plus_t3_bank": {
+            "mean_ms": 0.345,
+            "std_ms": 0.0435,
+            "p50_ms": 0.3334,
+            "p95_ms": 0.3976,
+            "p99_ms": 0.4752
+          },
+          "pillar2_causal_gru_head": {
+            "mean_ms": 1.9454,
+            "std_ms": 0.2734,
+            "p50_ms": 1.8705,
+            "p95_ms": 2.4226,
+            "p99_ms": 2.5631
+          }
+        },
+        "pillar1_plus_t3_ms": 23.767,
+        "total_e2e": {
+          "mean_ms": 25.7128,
+          "std_ms": 3.7979,
+          "p50_ms": 24.856,
+          "p95_ms": 32.8397,
+          "p99_ms": 38.0934
+        },
+        "rt_speedup_30s": 1166.7
+      },
+      "bench_4t": {
+        "n_threads": 4,
+        "warmup": 15,
+        "iters": 60,
+        "components_ms": {
+          "prep_welch_encode": {
+            "mean_ms": 30.1753,
+            "std_ms": 4.1257,
+            "p50_ms": 28.6012,
+            "p95_ms": 37.6022,
+            "p99_ms": 40.302
+          },
+          "context_l20": {
+            "mean_ms": 3.1088,
+            "std_ms": 0.6744,
+            "p50_ms": 2.9701,
+            "p95_ms": 4.2922,
+            "p99_ms": 5.2865
+          },
+          "pillar1_v1_plus_t3_bank": {
+            "mean_ms": 0.4167,
+            "std_ms": 0.06,
+            "p50_ms": 0.3973,
+            "p95_ms": 0.5594,
+            "p99_ms": 0.6135
+          },
+          "pillar2_causal_gru_head": {
+            "mean_ms": 3.348,
+            "std_ms": 0.6685,
+            "p50_ms": 3.1198,
+            "p95_ms": 4.5385,
+            "p99_ms": 5.4188
+          }
+        },
+        "pillar1_plus_t3_ms": 33.701,
+        "total_e2e": {
+          "mean_ms": 37.0488,
+          "std_ms": 4.8975,
+          "p50_ms": 35.4897,
+          "p95_ms": 45.653,
+          "p99_ms": 49.1831
+        },
+        "rt_speedup_30s": 809.7
+      },
+      "embedded_projections": {
+        "cortex_a72_1t_fp32_rpi4": {
+          "desc": "ARM Cortex-A72 (1.5 GHz, 1T NEON fp32)",
+          "est_epoch_ms": 435.92,
+          "rt_speedup_30s": 68.8,
+          "feasible_30s_budget": true
+        },
+        "cortex_a76_1t_fp32_rpi5": {
+          "desc": "ARM Cortex-A76 (2.4 GHz, 1T NEON fp32)",
+          "est_epoch_ms": 136.22,
+          "rt_speedup_30s": 220.2,
+          "feasible_30s_budget": true
+        },
+        "cortex_a55_1t_int8_wearable": {
+          "desc": "ARM Cortex-A55 (1.8 GHz, 1T int8 dotprod)",
+          "est_epoch_ms": 129.74,
+          "rt_speedup_30s": 231.2,
+          "feasible_30s_budget": true
+        },
+        "cortex_m55_ethos_mcu_int8": {
+          "desc": "ARM Cortex-M55 / low-power MCU (400 MHz int8)",
+          "est_epoch_ms": 1868.22,
+          "rt_speedup_30s": 16.1,
+          "feasible_30s_budget": true
+        }
+      }
+    },
+    "isruc_cbramod": {
+      "kind": "cbramod",
+      "in_ch": 6,
+      "fs_raw_hz": 200,
+      "backbone_params_total": 6880806,
+      "backbone_params_trainable": 6880606,
+      "forecaster_params": 77592,
+      "combined_params_total": 6958398,
+      "static_weights_mb": {
+        "backbone_fp32_mb": 26.25,
+        "combined_fp32_mb": 26.54,
+        "combined_fp16_mb": 13.27,
+        "combined_int8_est_mb": 6.64
+      },
+      "compute_cost": {
+        "encode_flops": 1760067200,
+        "encode_macs": 880033600,
+        "context_l20_flops": 62965760,
+        "context_l20_macs": 31482880,
+        "forecaster_p2_flops": 4086912,
+        "forecaster_p2_macs": 2043456,
+        "total_flops": 1827119872,
+        "total_macs": 913559936,
+        "total_gflops": 1.82712,
+        "total_gmacs": 0.91356,
+        "total_mflops": 1827.12,
+        "total_mmacs": 913.56
+      },
+      "bench_1t": {
+        "n_threads": 1,
+        "warmup": 15,
+        "iters": 60,
+        "components_ms": {
+          "prep_welch_encode": {
+            "mean_ms": 46.7024,
+            "std_ms": 6.2322,
+            "p50_ms": 45.937,
+            "p95_ms": 57.3036,
+            "p99_ms": 62.4177
+          },
+          "context_l20": {
+            "mean_ms": 2.5586,
+            "std_ms": 0.4793,
+            "p50_ms": 2.4865,
+            "p95_ms": 3.641,
+            "p99_ms": 4.1896
+          },
+          "pillar1_v1_plus_t3_bank": {
+            "mean_ms": 0.3921,
+            "std_ms": 0.1613,
+            "p50_ms": 0.3616,
+            "p95_ms": 0.4635,
+            "p99_ms": 0.9518
+          },
+          "pillar2_causal_gru_head": {
+            "mean_ms": 2.0649,
+            "std_ms": 0.3145,
+            "p50_ms": 2.0187,
+            "p95_ms": 2.5703,
+            "p99_ms": 2.7641
+          }
+        },
+        "pillar1_plus_t3_ms": 49.653,
+        "total_e2e": {
+          "mean_ms": 51.7179,
+          "std_ms": 6.6845,
+          "p50_ms": 50.8257,
+          "p95_ms": 63.9376,
+          "p99_ms": 67.9213
+        },
+        "rt_speedup_30s": 580.1
+      },
+      "bench_4t": {
+        "n_threads": 4,
+        "warmup": 15,
+        "iters": 60,
+        "components_ms": {
+          "prep_welch_encode": {
+            "mean_ms": 41.616,
+            "std_ms": 4.7109,
+            "p50_ms": 39.2872,
+            "p95_ms": 49.9574,
+            "p99_ms": 53.7043
+          },
+          "context_l20": {
+            "mean_ms": 2.6628,
+            "std_ms": 0.3774,
+            "p50_ms": 2.5589,
+            "p95_ms": 3.3691,
+            "p99_ms": 3.7423
+          },
+          "pillar1_v1_plus_t3_bank": {
+            "mean_ms": 0.409,
+            "std_ms": 0.1085,
+            "p50_ms": 0.3764,
+            "p95_ms": 0.5415,
+            "p99_ms": 0.922
+          },
+          "pillar2_causal_gru_head": {
+            "mean_ms": 2.925,
+            "std_ms": 0.3257,
+            "p50_ms": 2.9021,
+            "p95_ms": 3.5815,
+            "p99_ms": 3.9991
+          }
+        },
+        "pillar1_plus_t3_ms": 44.688,
+        "total_e2e": {
+          "mean_ms": 47.6128,
+          "std_ms": 5.0598,
+          "p50_ms": 45.3165,
+          "p95_ms": 57.2215,
+          "p99_ms": 60.0593
+        },
+        "rt_speedup_30s": 630.1
+      },
+      "embedded_projections": {
+        "cortex_a72_1t_fp32_rpi4": {
+          "desc": "ARM Cortex-A72 (1.5 GHz, 1T NEON fp32)",
+          "est_epoch_ms": 1218.08,
+          "rt_speedup_30s": 24.6,
+          "feasible_30s_budget": true
+        },
+        "cortex_a76_1t_fp32_rpi5": {
+          "desc": "ARM Cortex-A76 (2.4 GHz, 1T NEON fp32)",
+          "est_epoch_ms": 380.65,
+          "rt_speedup_30s": 78.8,
+          "feasible_30s_budget": true
+        },
+        "cortex_a55_1t_int8_wearable": {
+          "desc": "ARM Cortex-A55 (1.8 GHz, 1T int8 dotprod)",
+          "est_epoch_ms": 362.52,
+          "rt_speedup_30s": 82.8,
+          "feasible_30s_budget": true
+        },
+        "cortex_m55_ethos_mcu_int8": {
+          "desc": "ARM Cortex-M55 / low-power MCU (400 MHz int8)",
+          "est_epoch_ms": 5220.34,
+          "rt_speedup_30s": 5.7,
+          "feasible_30s_budget": false
+        }
+      }
+    }
+  }
+}
