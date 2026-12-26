@@ -4,9 +4,9 @@
 **Benchmark Coverage**: **100% of Sleep-EDF (`recording-bridge` 5-Fold CV)** — **5 folds**, **78 completely disjoint held-out test subjects (`0` overlap)**, **153 full-night PSG recordings**, **`195,469` valid 30-second epochs**.  
 **Model & Protocol**: Random-init `NeurDuo-Small` (`seed 1`, `head_base_lr = 2.0e-4`, `memory_bank_size = 16` (`FIFO16`), 20-epoch cosine schedule, early-stopped by `val_kappa` within `e01–e10`, `0` test calls during training). `fold0` and `fold1` verified bit-for-bit (`< 1e-12`) against `final-test-seal-r1`.  
 **Audit Artifacts**:
-- Script: [m2_full_5fold_test_seal.py](file:///D:/EEG/code/m1_memory_development/experiments/m1/m2_full_5fold_test_seal.py)
-- Raw JSON: [results.json](file:///D:/EEG/code/m1_memory_development/experiments/m1/evidence/final-5fold-78sub-seal-r1/results.json) (`sha256: 90dbb169c04f...`)
-- Seal Receipt: [seal_receipt.json](file:///D:/EEG/code/m1_memory_development/experiments/m1/evidence/final-5fold-78sub-seal-r1/seal_receipt.json)
+- Script: [m2_full_5fold_test_seal.py](../../experiments/m1_m2_neurduo/m2_full_5fold_test_seal.py)
+- Raw JSON: [results.json](../../experiments/m1_m2_neurduo/results/final-5fold-78sub-seal-r1/results.json) (`sha256: 90dbb169c04f...`)
+- Seal Receipt: [seal_receipt.json](../../experiments/m1_m2_neurduo/results/final-5fold-78sub-seal-r1/seal_receipt.json)
 
 ---
 

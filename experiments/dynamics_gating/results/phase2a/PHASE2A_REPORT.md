@@ -1,6 +1,6 @@
 # Phase 2A & Phase 2B-Tiny Pilot Diagnostic Report
 
-> **Audit Status**: `test_calls = 0` (`Sleep-EDF-ST` untouched; all held-out test folds untouched). All 6 Paper 1 `seal_receipt.json` SHA-256 checksums under `D:\EEG\code\route2_generalization\results\` verified intact (`ALL_INTEGRITY_CHECKS_PASSED=True`).
+> **Audit Status**: `test_calls = 0` (`Sleep-EDF-ST` untouched; all held-out test folds untouched). All 6 Paper 1 `seal_receipt.json` SHA-256 checksums under `experiments/route2_generalization/results/` verified intact (`ALL_INTEGRITY_CHECKS_PASSED=True`).
 
 ---
 

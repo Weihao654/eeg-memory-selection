@@ -1,7 +1,7 @@
 # Paper 2 Phase 4 Final Master Report: Causal Sleep-Dynamics Forecasting for Safe Outer-Loop Closed-Loop Gating
 
 **Sealed Execution Date (UTC)**: `2026-11-29T11:09:28Z`  
-**Locked Specification**: [`phase3_locked_config.json`](file:///D:/EEG/code/paper2_dynamics/results/phase4/phase3_locked_config.json) (zero hyperparameter retuning; strict `test_calls = 0` during model selection; one-shot sealed evaluation)  
+**Locked Specification**: [`phase3_locked_config.json`](phase3_locked_config.json) (zero hyperparameter retuning; strict `test_calls = 0` during model selection; one-shot sealed evaluation)  
 **Total Evaluation Scale**: **1,176 unique subjects / 1,273 full-night PSGs / 1,199,249 test 30 s epochs** across 4 cohorts (`Sleep-EDF-78`, `ISRUC-S1`, `Sleep-EDF-ST`, `PhysioNet 2018 MGH-994`)
 
 ---
@@ -128,16 +128,16 @@ On the largest clinical sleep cohort in this study (`N = 994` patients), **pretr
 
 ## 7. Cryptographic SHA-256 Integrity & Non-Contamination Audit (`ALL_OK = True`)
 
-Verified by [`step2_cpu_bench_4arch_and_verify.py`](file:///D:/EEG/code/paper2_dynamics/phase4/step2_cpu_bench_4arch_and_verify.py) into [`cpu_bench_4arch_and_audit.json`](file:///D:/EEG/code/paper2_dynamics/results/phase4/outputs_local/cpu_bench_4arch_and_audit.json):
+Verified by [`step2_cpu_bench_4arch_and_verify.py`](../../phase4/step2_cpu_bench_4arch_and_verify.py) into [`cpu_bench_4arch_and_audit.json`](outputs_local/cpu_bench_4arch_and_audit.json):
 
 | Scope | Sealed Artifact | Verified SHA-256 | Status |
 | :--- | :--- | :--- | :---: |
-| Paper 1 R2-A | [`r2a_tinysleepnet_sleepedf/seal_receipt.json`](file:///D:/EEG/code/route2_generalization/results/r2a_tinysleepnet_sleepedf/seal_receipt.json) | `c06d000950533a932f2d8faf966452bca31235e8498c7f8477fa9c275b5a746f` | **PASS** |
-| Paper 1 R2-B | [`r2b_cbramod_pretrained_sleepedf/seal_receipt.json`](file:///D:/EEG/code/route2_generalization/results/r2b_cbramod_pretrained_sleepedf/seal_receipt.json) | `86374d0202bb964f982fe728984997ef2ce7004fd1aacbbfc44da0ff02f72521` | **PASS** |
-| Paper 1 R2-C2 | [`r2c_isruc_s1_cbramod/seal_receipt.json`](file:///D:/EEG/code/route2_generalization/results/r2c_isruc_s1_cbramod/seal_receipt.json) | `9df362ca2950f0019614f09a6ab5a70e28b0165e46330ed3996808952495c974` | **PASS** |
-| Paper 1 R2-C1 | [`r2c_isruc_s1_tinysleepnet/seal_receipt.json`](file:///D:/EEG/code/route2_generalization/results/r2c_isruc_s1_tinysleepnet/seal_receipt.json) | `15c3a2f6672e29393d9101919f356fc9fd150c320f89e055b2ebbc0f63e888a1` | **PASS** |
-| Paper 1 R2-E | [`r2e_tta_and_cpu_bench/seal_receipt.json`](file:///D:/EEG/code/route2_generalization/results/r2e_tta_and_cpu_bench/seal_receipt.json) | `c893f110804c1d3fdfff019cb18a0ab4029aed871e4655fca7d8982737928af3` | **PASS** |
-| Paper 1 R2-F | [`r2f_ablations_and_subgroups/seal_receipt.json`](file:///D:/EEG/code/route2_generalization/results/r2f_ablations_and_subgroups/seal_receipt.json) | `d4871c3d9d63ccd7ee9da3ba69835a850b16bd58e365b6d3127eecbef3bdb134` | **PASS** |
-| **Paper 2 Phase 4 Part A** | [`phase4_sealed_results.json`](file:///D:/EEG/code/paper2_dynamics/results/phase4/outputs_local/phase4_sealed_results.json) | `09136dc302497f3b2af4f6213373a5f3880659358d26360d38548cdc5daa10bd` | **PASS** |
-| **Paper 2 C1 (3-Seed + 4-Arch)** | [`c1_multiseed_and_arch_results.json`](file:///D:/EEG/code/paper2_dynamics/results/phase4/outputs_local/c1_multiseed_and_arch_results.json) | `291626774672f266c583c805b21bdc96175b77439c267de9c5afbb4b860630c0` | **PASS** |
-| **Paper 2 C2 (MGH-994)** | [`c2_physionet2018_mgh994_results.json`](file:///D:/EEG/code/paper2_dynamics/results/phase4/outputs_local/c2_physionet2018_mgh994_results.json) | `e883a4d650e4ec9c6cbd3d33dc036ad41668cb91e216123f3dfac5fe3f95e903` | **PASS** |
+| Paper 1 R2-A | [`r2a_tinysleepnet_sleepedf/seal_receipt.json`](../../../route2_generalization/results/r2a_tinysleepnet_sleepedf/seal_receipt.json) | `c06d000950533a932f2d8faf966452bca31235e8498c7f8477fa9c275b5a746f` | **PASS** |
+| Paper 1 R2-B | [`r2b_cbramod_pretrained_sleepedf/seal_receipt.json`](../../../route2_generalization/results/r2b_cbramod_pretrained_sleepedf/seal_receipt.json) | `86374d0202bb964f982fe728984997ef2ce7004fd1aacbbfc44da0ff02f72521` | **PASS** |
+| Paper 1 R2-C2 | [`r2c_isruc_s1_cbramod/seal_receipt.json`](../../../route2_generalization/results/r2c_isruc_s1_cbramod/seal_receipt.json) | `9df362ca2950f0019614f09a6ab5a70e28b0165e46330ed3996808952495c974` | **PASS** |
+| Paper 1 R2-C1 | [`r2c_isruc_s1_tinysleepnet/seal_receipt.json`](../../../route2_generalization/results/r2c_isruc_s1_tinysleepnet/seal_receipt.json) | `15c3a2f6672e29393d9101919f356fc9fd150c320f89e055b2ebbc0f63e888a1` | **PASS** |
+| Paper 1 R2-E | [`r2e_tta_and_cpu_bench/seal_receipt.json`](../../../route2_generalization/results/r2e_tta_and_cpu_bench/seal_receipt.json) | `c893f110804c1d3fdfff019cb18a0ab4029aed871e4655fca7d8982737928af3` | **PASS** |
+| Paper 1 R2-F | [`r2f_ablations_and_subgroups/seal_receipt.json`](../../../route2_generalization/results/r2f_ablations_and_subgroups/seal_receipt.json) | `d4871c3d9d63ccd7ee9da3ba69835a850b16bd58e365b6d3127eecbef3bdb134` | **PASS** |
+| **Paper 2 Phase 4 Part A** | [`phase4_sealed_results.json`](outputs_local/phase4_sealed_results.json) | `09136dc302497f3b2af4f6213373a5f3880659358d26360d38548cdc5daa10bd` | **PASS** |
+| **Paper 2 C1 (3-Seed + 4-Arch)** | [`c1_multiseed_and_arch_results.json`](outputs_local/c1_multiseed_and_arch_results.json) | `291626774672f266c583c805b21bdc96175b77439c267de9c5afbb4b860630c0` | **PASS** |
+| **Paper 2 C2 (MGH-994)** | [`c2_physionet2018_mgh994_results.json`](outputs_local/c2_physionet2018_mgh994_results.json) | `e883a4d650e4ec9c6cbd3d33dc036ad41668cb91e216123f3dfac5fe3f95e903` | **PASS** |

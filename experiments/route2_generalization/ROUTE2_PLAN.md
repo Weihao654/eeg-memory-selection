@@ -3,7 +3,7 @@
 **Objective**: Elevate the paper from single-architecture random-init Sleep-EDF diagnostics to a **cross-architecture, pretrained-foundation-model, and cross-cohort clinical verification** of our strictly causal training-free whole-night stack (`Probe 2B + CLC (β=0.20) + Online Balanced-32`).
 
 ## Pre-Registered Audit & Zero-Retuning Rules
-1. **Zero Mutation of Prior Evidence**: All Route 2 scripts, data, checkpoints, and sealed JSONs live strictly inside `D:\EEG\code\route2_generalization\`. Prior `m1_memory_development/experiments/m1/evidence/` directories remain untouched.
+1. **Zero Mutation of Prior Evidence**: All Route 2 scripts, data, checkpoints, and sealed JSONs live strictly inside `experiments/route2_generalization/`. Prior `m1_memory_development/experiments/m1/evidence/` directories remain untouched.
 2. **Zero Hyperparameter Retuning**: All M2 inference hyperparameters remain **100% locked** to the values previously fixed on NeurDuo Sleep-EDF `fold0+fold1` validation:
    - `Probe 2B`: bounded causal sliding prefix $L = 20$
    - `CLC`: $\beta = 0.20$, applied for $t \ge 20$

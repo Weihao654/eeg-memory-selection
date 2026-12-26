@@ -1,6 +1,6 @@
 # Phase 1A Zero-Leakage Gate 1A Diagnostic Report
 
-> **Audit Status**: `test_calls = 0` across all scripts and artifacts (`Sleep-EDF-ST` untouched; all held-out test folds untouched). All 6 Paper 1 `seal_receipt.json` SHA-256 checksums under `D:\EEG\code\route2_generalization\results\` verified intact (`sha_match=True`).
+> **Audit Status**: `test_calls = 0` across all scripts and artifacts (`Sleep-EDF-ST` untouched; all held-out test folds untouched). All 6 Paper 1 `seal_receipt.json` SHA-256 checksums under `experiments/route2_generalization/results/` verified intact (`sha_match=True`).
 
 ---
 

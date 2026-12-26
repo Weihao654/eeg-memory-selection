@@ -5,8 +5,8 @@
 **Scope & Audit Boundary**:
 - Random-init NeurDuo-Small (`FIFO16`, `head_base_lr = 2.0e-4`) only (no official pretrained weights).
 - Strict `test_calls = 0`, `automatic_retries = 0`, no mutation of any prior receipts or `sha256.json`.
-- Companion M1 report: [M1_PHASE_SUMMARY_REPORT.md](file:///D:/EEG/code/m1_memory_development/experiments/m1/M1_PHASE_SUMMARY_REPORT.md)
-- M2 design blueprint: [M2_WHOLE_NIGHT_MEMORY_DESIGN.md](file:///D:/EEG/code/m1_memory_development/experiments/m1/M2_WHOLE_NIGHT_MEMORY_DESIGN.md)
+- Companion M1 report: [M1_PHASE_SUMMARY_REPORT.md](M1_PHASE_SUMMARY_REPORT.md)
+- M2 design blueprint: [M2_WHOLE_NIGHT_MEMORY_DESIGN.md](M2_WHOLE_NIGHT_MEMORY_DESIGN.md)
 
 ---
 
@@ -75,13 +75,13 @@ Following M1's finding that in-window 8-slot eviction (`H4`) had a negligible or
 ## 5. Artifact Index
 
 - **Scripts**:
-  - [whole_night_probe.py](file:///D:/EEG/code/m1_memory_development/experiments/m1/whole_night_probe.py)
-  - [m2_track1_eval.py](file:///D:/EEG/code/m1_memory_development/experiments/m1/m2_track1_eval.py)
-  - [m2_extract_train_cache.py](file:///D:/EEG/code/m1_memory_development/experiments/m1/m2_extract_train_cache.py)
-  - [m2_track2_train_eval.py](file:///D:/EEG/code/m1_memory_development/experiments/m1/m2_track2_train_eval.py)
-  - [m2_fold1_verify.py](file:///D:/EEG/code/m1_memory_development/experiments/m1/m2_fold1_verify.py)
-- **Evidence Reviews & Raw JSONs**:
-  - Route 2: [REVIEW.md](file:///D:/EEG/code/m1_memory_development/experiments/m1/evidence/whole-night-probe-r1/REVIEW.md) · [results.json](file:///D:/EEG/code/m1_memory_development/experiments/m1/evidence/whole-night-probe-r1/results.json)
-  - Track 1: [REVIEW.md](file:///D:/EEG/code/m1_memory_development/experiments/m1/evidence/m2-track1-r1/REVIEW.md) · [results.json](file:///D:/EEG/code/m1_memory_development/experiments/m1/evidence/m2-track1-r1/results.json)
-  - Track 2: [REVIEW.md](file:///D:/EEG/code/m1_memory_development/experiments/m1/evidence/m2-track2-r1/REVIEW.md) · [results.json](file:///D:/EEG/code/m1_memory_development/experiments/m1/evidence/m2-track2-r1/results.json)
-  - Cross-Fold: [REVIEW.md](file:///D:/EEG/code/m1_memory_development/experiments/m1/evidence/m2-fold1-verify-r1/REVIEW.md) · [results.json](file:///D:/EEG/code/m1_memory_development/experiments/m1/evidence/m2-fold1-verify-r1/results.json)
+  - [whole_night_probe.py](../../experiments/m1_m2_neurduo/whole_night_probe.py)
+  - [m2_track1_eval.py](../../experiments/m1_m2_neurduo/m2_track1_eval.py)
+  - [m2_extract_train_cache.py](../../experiments/m1_m2_neurduo/m2_extract_train_cache.py)
+  - [m2_track2_train_eval.py](../../experiments/m1_m2_neurduo/m2_track2_train_eval.py)
+  - [m2_fold1_verify.py](../../experiments/m1_m2_neurduo/m2_fold1_verify.py)
+- **Evidence Reviews & Raw JSONs** *(intermediate dev archives kept in local workspace; see [FINAL_5FOLD_78SUB_REPORT.md](FINAL_5FOLD_78SUB_REPORT.md) for the bundled 5-fold sealed JSON)*:
+  - Route 2: `evidence/whole-night-probe-r1/REVIEW.md` · `evidence/whole-night-probe-r1/results.json`
+  - Track 1: `evidence/m2-track1-r1/REVIEW.md` · `evidence/m2-track1-r1/results.json`
+  - Track 2: `evidence/m2-track2-r1/REVIEW.md` · `evidence/m2-track2-r1/results.json`
+  - Cross-Fold: `evidence/m2-fold1-verify-r1/REVIEW.md` · `evidence/m2-fold1-verify-r1/results.json`

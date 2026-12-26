@@ -1,16 +1,13 @@
-# Unified Flagship Manuscript Blueprint (Single Paper)
+# Unified Manuscript Overview & Structure
 
 **Working Title**:  
 *Causal Online Calibration and Sleep-Dynamics Forecasting for Safe Closed-Loop Deep-Sleep Gating: A Multi-Center Evaluation Across 1,176 Subjects*
 
-**Target Venues (Ranked)**:
-1. **IEEE Transactions on Biomedical Engineering (TBME)** / **IEEE Journal of Biomedical and Health Informatics (JBHI)** (Primary sweet spot: clinical + algorithmic + embedded real-time engineering)
-2. **IEEE Transactions on Neural Systems and Rehabilitation Engineering (TNSRE)** (Closed-loop neuromodulation / neuroengineering focus)
-3. **npj Digital Medicine** / **Medical Image Analysis** (Stretch tier, emphasizing the 4-cohort 1,176-subject & 994-patient cross-hospital MGH real AASM micro-arousal validation)
+**Scope**: Unified technical manuscript architecture covering causal online staging calibration, modular sleep-dynamics forecasting, cross-hospital zero-shot micro-arousal safety validation, and single-thread CPU edge profiling.
 
 ---
 
-## 1. Unified Narrative Arc (One Cohesive Story — Not Two Papers Stitched Together)
+## 1. Unified Research Narrative
 
 > **Core Clinical Problem**: Acoustic or electrical closed-loop slow-wave sleep (N3) neuromodulation requires strictly causal, per-epoch (30 s) real-time control on low-power edge hardware. Standard real-time sleep stagers fail closed-loop deployment in **two coupled ways**:
 > 1. **Current-state calibration failure under inter-subject & cross-hospital shift**: Naive unsupervised test-time adaptation (TTA) methods (`Running Z-Score`, `T3A`, `LAME`) catastrophically degrade probability calibration or staging accuracy, whereas naive running logit centering (`Fixed CLC`) causes severe N3 false-positive surges on clinical nights with little or no deep sleep (`N3 < 5%`).
