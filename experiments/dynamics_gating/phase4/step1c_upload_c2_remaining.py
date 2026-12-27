@@ -1,21 +1,22 @@
 """Step 1C Uploader: Upload cb_sha256.json + 20 split CBraMod parts (<= 7.0 MB each)
-using 2 parallel workers into `isruc_bb_cbramod` (`1DweBCntur0B5X1j3_H3rW4T_-2qMRY02`),
+using 2 parallel workers into `isruc_bb_cbramod` (`EEG_DRIVE_CB_FOLDER_ID`),
 then wait (if needed) for all 10 `isruc_phase4_ckpts/*.pt`, tar them into
-`isruc_phase4_ckpts.tar.gz`, and upload to `11rQ5wCZ2AlvBFrwYmN97CUsVCunMwSFB`.
+`isruc_phase4_ckpts.tar.gz`, and upload to `EEG_DRIVE_ROOT_ID`.
 """
 
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
 import json
+import os
 import subprocess
 import tarfile
 import time
 from pathlib import Path
 
 
-DRIVE_ROOT_ID = "11rQ5wCZ2AlvBFrwYmN97CUsVCunMwSFB"
-CB_FOLDER_ID = "1DweBCntur0B5X1j3_H3rW4T_-2qMRY02"
+DRIVE_ROOT_ID = os.environ.get("EEG_DRIVE_ROOT_ID", "<YOUR_DRIVE_ROOT_FOLDER_ID>")
+CB_FOLDER_ID = os.environ.get("EEG_DRIVE_CB_FOLDER_ID", "<YOUR_DRIVE_CBRAMOD_FOLDER_ID>")
 BUNDLE_DIR = Path(r"D:\EEG\code\paper2_dynamics\results\phase4\colab_bundle")
 PARTS_DIR = BUNDLE_DIR / "isruc_bb_cbramod_parts"
 FC_CKPT_DIR = Path(r"D:\EEG\code\paper2_dynamics\results\phase4\outputs_local\isruc_phase4_ckpts")
